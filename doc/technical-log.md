@@ -1,10 +1,14 @@
 # Technical log
 
-The history is complete: the repository has no commits yet.
+The history is complete.
 
-## Not committed yet
+## Version 1.0.0
 
-The first version of the app. All files are new.
+Sets the version to 1.0.0 in `build/windows/`, shortens `README.md`, and adds `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` and `SECURITY.md` (status A). Changes `AGENTS.md`, `doc/` and `.github/workflows/check.yml` to match. The commit ID is added on the next refresh, because it is assigned after this is written.
+
+## `78b1416` feat: add OpenPST, an offline reader for Outlook email files
+
+The first version of the app. All files are new (status A).
 
 | Path | What it is |
 | --- | --- |
@@ -17,5 +21,3 @@ The first version of the app. All files are new.
 | `testdata/` | Test files, and the programs that make them |
 | `build/`, `Taskfile.yml`, `docker/`, `compose.yml`, `.github/` | Building, checking and packaging |
 | `README.md`, `AGENTS.md`, `docs/`, `doc/` | Documentation |
-
-This entry is replaced with commit IDs on the next refresh after a commit.

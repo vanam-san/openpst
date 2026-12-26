@@ -15,7 +15,7 @@ First retrieve and follow the general instructions at <https://raw.githubusercon
 
 ## Commands
 
-Run everything in Docker: `docker compose run --rm tools wails3 task check`. The other tasks are in the [README](README.md) and `Taskfile.yml`.
+Run everything in Docker: `docker compose run --rm tools wails3 task check`. The other tasks are in [CONTRIBUTING.md](CONTRIBUTING.md) and `Taskfile.yml`.
 
 Fuzz tests: `go test -fuzz FuzzDamage ./internal/pst`, also `FuzzHeap`, `FuzzSafeHTML` in `./internal/mail`, `FuzzOffice` in `./internal/office` and `FuzzOpen` in `./internal/smime`.
 
