@@ -1,0 +1,145 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './vendor/shadcn-vue.css';
+
+/* App.vue applies .dark to the document root, including for portaled menus. */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', Consolas, monospace;
+  --font-heading: var(--font-sans);
+  --color-warn: var(--warn);
+  --color-mark: var(--mark);
+  --color-preview: var(--preview);
+  --color-track: var(--track);
+  --color-edge: var(--edge);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Tailwind v4 maps these light and dark tokens to the utilities above. */
+:root {
+  --background: #eef2f4;
+  --foreground: #16222b;
+  --card: #ffffff;
+  --card-foreground: #16222b;
+  --popover: #ffffff;
+  --popover-foreground: #16222b;
+  --primary: #0b5f73;
+  --primary-foreground: #ffffff;
+  --secondary: #f6f8f9;
+  --secondary-foreground: #16222b;
+  --muted: #f6f8f9;
+  --muted-foreground: #51606b;
+  --accent: #ddecef;
+  --accent-foreground: #16222b;
+  --destructive: #a3261c;
+  --border: #d5dce1;
+  --edge: #a9b5bd;
+  --input: #7c8b95;
+  --ring: #e0a100;
+  --track: #d3dce0;
+  --warn: #7a4300;
+  --mark: #ffe08a;
+  --preview: #dce3e7;
+  --radius: 0.375rem;
+}
+
+.dark {
+  --background: #10181d;
+  --foreground: #e6edf0;
+  --card: #18232a;
+  --card-foreground: #e6edf0;
+  --popover: #18232a;
+  --popover-foreground: #e6edf0;
+  --primary: #6cc7d8;
+  --primary-foreground: #18232a;
+  --secondary: #1e2a32;
+  --secondary-foreground: #e6edf0;
+  --muted: #1e2a32;
+  --muted-foreground: #a3b3bc;
+  --accent: #1d3f49;
+  --accent-foreground: #e6edf0;
+  --destructive: #ff9d92;
+  --border: #2f3e47;
+  --edge: #52646f;
+  --input: #7a8c97;
+  --ring: #e0a100;
+  --track: #33434d;
+  --warn: #f0b45b;
+  --mark: #ffe08a;
+  --preview: #0b1115;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    @apply font-sans;
+  }
+}
+
+@layer base {
+  html {
+    font-size: 15px;
+  }
+  body {
+    line-height: 1.45;
+    overflow: hidden;
+    user-select: none;
+  }
+  :is(button, a, input, select, [tabindex]):focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 1px;
+  }
+  button:not(:disabled),
+  label:has(input, button) {
+    cursor: pointer;
+  }
+  mark {
+    background: var(--mark);
+    color: #16222b;
+    border-radius: 2px;
+  }
+}
+
+/* Shown while files are dragged over the window. Wails adds the class. */
+.file-drop-target-active .drop-zone {
+  border-color: var(--primary);
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

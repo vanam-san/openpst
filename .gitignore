@@ -1,0 +1,17 @@
+/.task/
+/bin/
+/frontend/node_modules/
+/frontend/dist/
+/frontend/bindings/
+/frontend/coverage/
+/testdata/files/large.pst
+/testdata/files/max.*
+/testdata/generator/bin/
+/testdata/generator/obj/
+*.tsbuildinfo
+*.syso
+*.test
+.env
+.idea/
+.vscode/
+Thumbs.db

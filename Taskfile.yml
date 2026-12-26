@@ -1,0 +1,120 @@
+version: '3'
+
+# Everything runs in Docker, on Linux, and builds the Windows app from there:
+#   docker compose run --rm tools wails3 task build
+
+vars:
+  # The version is kept in build/windows/info.json only.
+  VERSION:
+    sh: sed -n 's/.*"product_version":\s*"\(.*\)".*/\1/p' build/windows/info.json
+
+env:
+  CGO_ENABLED: '0'
+
+tasks:
+  deps:
+    summary: Installs the frontend packages
+    run: once
+    dir: frontend
+    sources: [package.json, bun.lock]
+    generates: [node_modules/.bin/vite]
+    cmds:
+      - bun install --frozen-lockfile
+
+  bindings:
+    summary: Generates the TypeScript code that calls Go
+    run: once
+    sources: ['*.go', 'internal/**/*.go', go.mod]
+    generates: ['frontend/bindings/**/*']
+    env: { GOOS: windows }
+    cmds:
+      - mkdir -p frontend/dist && touch frontend/dist/.keep
+      - wails3 generate bindings -clean=true -ts -i
+
+  frontend:
+    summary: Builds the screens
+    deps: [deps, bindings]
+    cmds:
+      - cd frontend && bun run build
+
+  icon:
+    summary: Makes the Windows icon from build/appicon.png
+    dir: build
+    sources: [appicon.png]
+    generates: [windows/icon.ico]
+    cmds:
+      - wails3 generate icons -input appicon.png -windowsfilename windows/icon.ico -macfilename /tmp/openpst.icns
+
+  notices:
+    summary: Collects the licences of everything in the app
+    deps: [deps]
+    cmds:
+      - go run ./tools/notices
+
+  build:
+    summary: Builds bin/OpenPST.exe and the command-line tools
+    deps: [frontend, icon, notices]
+    cmds:
+      - wails3 generate syso -arch amd64 -icon build/windows/icon.ico -manifest build/windows/openpst.manifest -info build/windows/info.json -out wails_windows_amd64.syso
+      - defer: rm -f wails_windows_amd64.syso
+      - GOOS=windows GOARCH=amd64 go build -tags production -trimpath -buildvcs=false -ldflags="-w -s -H windowsgui" -o bin/OpenPST.exe .
+      - GOOS=windows GOARCH=amd64 go build -trimpath -buildvcs=false -ldflags="-w -s" -o bin/ ./cmd/openpst-export ./cmd/pstcheck
+
+  installer:
+    summary: Builds bin/OpenPST-<version>-setup.exe
+    deps: [build]
+    cmds:
+      - makensis -V2 -DVERSION={{.VERSION}} build/windows/installer.nsi
+
+  serve:
+    summary: Runs the app in a browser at http://localhost:8080, for working on the screens
+    deps: [frontend]
+    cmds:
+      - go build -tags server -o /tmp/openpst-server .
+      - WAILS_SERVER_HOST=0.0.0.0 /tmp/openpst-server
+
+  test:
+    summary: Runs all tests
+    deps: ['test:go', 'test:frontend']
+
+  test:go:
+    cmds:
+      - go test ./cmd/... ./internal/... ./tools/...
+
+  test:frontend:
+    deps: [deps, bindings]
+    dir: frontend
+    cmds:
+      - bun run test
+
+  lint:
+    summary: Checks code without changing it
+    deps: ['lint:go', 'lint:frontend']
+
+  lint:go:
+    deps: [bindings]
+    cmds:
+      - test -z "$(gofmt -l *.go cmd internal tools testdata/variants)"
+      - GOOS=windows go vet . ./cmd/... ./internal/... ./tools/... ./testdata/variants
+      - go vet -tags server . ./internal/...
+
+  lint:frontend:
+    deps: [deps, bindings]
+    dir: frontend
+    cmds:
+      - bun run format:check
+      - bun run lint
+      - bun run typecheck
+
+  audit:
+    summary: Looks for known security problems in dependencies (needs the internet)
+    cmds:
+      - go install golang.org/x/vuln/cmd/govulncheck@v1.8.0
+      - GOOS=windows $(go env GOPATH)/bin/govulncheck .
+      - cd frontend && bun audit
+
+  check:
+    summary: Everything a change must pass
+    cmds:
+      - task: lint
+      - task: test

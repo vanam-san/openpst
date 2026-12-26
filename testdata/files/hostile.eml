@@ -1,0 +1,14 @@
+From: attacker@bad.example
+To: tom@harrow.example
+Subject: Hostile HTML
+Date: Wed, 2 Feb 2022 08:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><head><meta http-equiv="refresh" content="0;url=http://127.0.0.1:9/refresh"><base href="http://127.0.0.1:9/">
+<link rel="stylesheet" href="http://127.0.0.1:9/style.css"><style>@import url(http://127.0.0.1:9/import.css); body{background:url(http://127.0.0.1:9/bg.png)}</style></head>
+<body onload="document.title='HACKED'"><h1>Hostile email</h1><script>document.title='HACKED';parent.document.title='HACKED'</script>
+<img src="http://127.0.0.1:9/track.png" onerror="document.title='HACKED'"><img src=x onerror=document.title='HACKED'>
+<svg onload="document.title='HACKED'"><circle r="9"/></svg><iframe src="http://127.0.0.1:9/frame"></iframe>
+<object data="http://127.0.0.1:9/object"></object><a href="javascript:document.title='HACKED'">script link</a>
+<form action="http://127.0.0.1:9/form"><input name="password"><button>Send</button></form><p>Visible text stays. Reference hostileword</p></body></html>

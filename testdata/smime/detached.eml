@@ -1,0 +1,64 @@
+From: Priya Nair <priya@harbour.example>
+To: Tom Okoro <tom@okoro.example>
+Date: Tue, 5 Mar 2024 10:00:00 +0000
+Message-ID: <detached@harbour.example>
+MIME-Version: 1.0
+Subject: Signed berth plan
+MIME-Version: 1.0
+Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg="sha-256"; boundary="----E902C221A7085DE03E3403C0AC9E3E5E"
+
+This is an S/MIME signed message
+
+------E902C221A7085DE03E3403C0AC9E3E5E
+Content-Type: multipart/mixed; boundary=in
+
+--in
+Content-Type: text/plain; charset=utf-8
+
+The berth plan is confidential.
+--in
+Content-Type: text/plain; name=berths.txt
+Content-Disposition: attachment; filename=berths.txt
+
+Berth 4
+--in--
+
+------E902C221A7085DE03E3403C0AC9E3E5E
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+
+MIIFwQYJKoZIhvcNAQcCoIIFsjCCBa4CAQExDTALBglghkgBZQMEAgEwCwYJKoZI
+hvcNAQcBoIIDSjCCA0YwggIuoAMCAQICFD1bhx+Zt93RDNguSsrO9XECmsu9MA0G
+CSqGSIb3DQEBCwUAMBUxEzARBgNVBAMMClByaXlhIE5haXIwIBcNMjYxMjI2MTA0
+ODE5WhgPMjA4MTA5MjgxMDQ4MTlaMBUxEzARBgNVBAMMClByaXlhIE5haXIwggEi
+MA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDI2IT8Nf7b3xcfD3njAXzsX+SF
+H1Xv72JkUzcZWJe5ILitszLH70sAK8zb8BCExkiJcTuVkJmT4M7OUy1w1sPlRRd+
+/iDoMQmP/GkAAZJxODJ/MaaHF49FYtlZGD8z3vTc6zKQwE5co6IrST0imCRvRc8o
+sStZ8i6zEhtLvUelBaZTNJfLI3UyceA9HyPFgLcuSC91mlpeKTlcErNOh9C+hVnV
+B3IQbTHzldFCTtM8ELGJrVka/dYgbUwqakxqwxIkdpGUMT81lI0XUTelNIrJvQW6
+ghss7AxfM1gz9z2PiDO9Zi8RvTKubkmP/ccNNHPPCP+1WF1fR011kS8tnYTfAgMB
+AAGjgYswgYgwHQYDVR0OBBYEFAiaOwf23a/FgGJSwUAvcgjF4KMMMB8GA1UdIwQY
+MBaAFAiaOwf23a/FgGJSwUAvcgjF4KMMMA8GA1UdEwEB/wQFMAMBAf8wIAYDVR0R
+BBkwF4EVcHJpeWFAaGFyYm91ci5leGFtcGxlMBMGA1UdJQQMMAoGCCsGAQUFBwME
+MA0GCSqGSIb3DQEBCwUAA4IBAQBLZJiVgE5H7grCWZYLifxoSP/g0t8CA2QVrBNl
+E0E5BAToPSNDc3o7q+PLSpJLsjPQnQ5aCyYIXBsVBid3SNoxMzmv3G8CfPu2r4aJ
+YZmgL833A/VhsHylisI/moLPgUgfEnk6VPs79Q6tv++VaCxsraX7JehkAQPBd3fD
+ozR47mQdSDitBq/Re/tW6TL73uAZYNtRgVLw2EYqOitBS93SoLwMk6VbRFMnptsH
+MkGyKblX24xmHOKh2usT30w20vmowCv3SmpTrH+Wbiek5MTZ2RxUqm2Hy2T6IRTY
+8Mq0kqq4Sk9IIV1TstLyiyuXsU0uFz7Cb3QkW3nXrjCm96kHMYICPTCCAjkCAQEw
+LTAVMRMwEQYDVQQDDApQcml5YSBOYWlyAhQ9W4cfmbfd0QzYLkrKzvVxAprLvTAL
+BglghkgBZQMEAgGggeQwGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEHATAcBgkqhkiG
+9w0BCQUxDxcNMjYxMjI2MTA0ODE5WjAvBgkqhkiG9w0BCQQxIgQgP4JGqrkcb1tI
+bDdh40q0NSSvs1cqpzrTkAnghGsOO6IweQYJKoZIhvcNAQkPMWwwajALBglghkgB
+ZQMEASowCwYJYIZIAWUDBAEWMAsGCWCGSAFlAwQBAjAKBggqhkiG9w0DBzAOBggq
+hkiG9w0DAgICAIAwDQYIKoZIhvcNAwICAUAwBwYFKw4DAgcwDQYIKoZIhvcNAwIC
+ASgwDQYJKoZIhvcNAQEBBQAEggEAIx1veh1K1+1hAoS+1IKRGsddbfxS3rxPfxsF
+TisUJPpS/4cv2ecft79wBqNzIsnfX3vo/Quq8PO4Obvp/dNI3zvjV3GIPnaNbRiF
+hhXR7GqmeG5jPDyDt5jeOzOXWjiDaPVm4wKzRXPhY69WtoLs6X30b4PRBWazL+ur
+jfrdeOKWsib6Oi7dUKPxMVy0u8ewOG2CCo/8McdM7mCiVn12JhjD3otNVzKkKnoA
+w44/FyQNikBVNxytJdPNqORlZecPeYdJwoPvp8QSM8UR0iarhPw8fsxCQ1/OKbeC
+MV7O/GZpR4PZMNeSduP5zy7wAd5oxEbJHm+Zt7glqCsDczNjpQ==
+
+------E902C221A7085DE03E3403C0AC9E3E5E--
+

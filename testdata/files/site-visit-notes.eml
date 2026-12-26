@@ -1,0 +1,40 @@
+From: Sam Okoro <sam@okoro.example>
+To: Tom Reyes <tom@harrow.example>
+Subject: =?utf-8?B?U2l0ZSB2aXNpdCBub3RlcyDigJMgWm/Dqw==?=
+Date: Tue, 11 Oct 2022 09:15:00 +0200
+Message-ID: <notes@okoro.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mix"
+
+--mix
+Content-Type: multipart/alternative; boundary="alt"
+
+--alt
+Content-Type: text/plain; charset=utf-8
+
+Notes from the site visit.
+--alt
+Content-Type: text/html; charset=utf-8
+
+<p>Notes from the <b>site visit</b>.</p>
+--alt--
+--mix
+Content-Type: image/png; name="site.png"
+Content-Disposition: attachment; filename="site.png"
+Content-Transfer-Encoding: base64
+
+iVBORw0KGgoAAAANSUhEUgAAAMgAAABkCAIAAABM5OhcAAACtklEQVR4nO2cS04DMRAFveeQHIL7
+a1hYgkiEaD79PO91qpRl4rTLpRlBAmMDEDDuHgB6QlgggbBAAmGBBMICCYQFEggLJBAWSCAskEBY
+IIGwQAJhgQTCAgmEBRIICyQQFkggLJBAWCCBsEACYYEEwgIJhAUS4sP6+Px6fGzvipuH0UalldaV
+eHoYzVSaaF2Ds4fR1Wb7tsw9jMY2G7fl7yEprD2+HJyqifAQE9YhTY3bSvGQEdY5O/3aCvKQF9aa
+F3oS5CEgrItS2rSV5cE9rBIdDdqK82AdVqGI6LASPWSEZbjaShI9+IZVft0OvSGGeggIy3xNNaEe
+TMPS7TyrrVwPjmFJ9xx0Q4z28HZhBV20oj3YhbXm1P3bSvdAWKake/AKa+V5O7fVwINRWOtP2jOs
+Hh4Iy66tHh5cwrrrjN3aauOBsAhL8r7Dwem9p+vTVicPRmHd++54qA/rXqcO58oM5TO4hHXjAA5j
+OFT1OElZWD3u67mT9PMwOv0kchE8FM5DWL/goTisNr/tvQ4eqqYirIaf0xmF1eMT9RLwUDLbWL9P
+Z5sTPEwIqxg8XJ9wLN6tv80JHi7OuTSsn8UbCz20eGMPT742o9tzis0JHq5MO5btPMvmBA+nr6+j
+0/8LKAcPp8f+9xukIqFbGniY1Id13UKuTTyc9jDUTkMv/o/g4cQWhlRHA5sTPBzdyNBJaWNzgodD
+2zkW1n41517lDB4O7WicWOu1oENPzgIP+7c2Tq/1d7k9z0kHDzv3OC6u9fqxdQQPk9dbPvYn9tic
+4GFSFtZ+p1t38DApC+v1cu+g8hE8TMrCerrc9q7gYVIWFsB/EBZIICyQQFgggbBAAmGBBMICCYQF
+EggLJBAWSCAskEBYIIGwQAJhgQTCAgmEBRIICyQQFkggLJBAWCCBsEACYcGm4BtDdDXQs+YUfAAA
+AABJRU5ErkJggg==
+--mix--

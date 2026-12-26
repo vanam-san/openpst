@@ -1,0 +1,26 @@
+services:
+  tools:
+    image: openpst-tools
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        LOCAL_UID: ${LOCAL_UID:-1000}
+        LOCAL_GID: ${LOCAL_GID:-1000}
+    init: true
+    command: wails3 task serve
+    ports:
+      - '127.0.0.1:8080:8080'
+    volumes:
+      # The sources are shared with Windows. Linux packages and caches stay in Docker.
+      - .:/work
+      - node_modules:/work/frontend/node_modules
+      - bun_cache:/home/developer/.cache/bun
+      - go_modules:/home/developer/go/pkg/mod
+      - go_build:/home/developer/.cache/go-build
+
+volumes:
+  node_modules:
+  bun_cache:
+  go_modules:
+  go_build:

@@ -1,0 +1,2453 @@
+{
+  "emails": 200,
+  "attachments": 147,
+  "folders": {
+    "Archive/2019": 28,
+    "Archive/2020": 28,
+    "Inbox": 29,
+    "Inbox/Contracts": 29,
+    "Inbox/Contracts/2022": 29,
+    "Projects/Harbour office": 28,
+    "Sent Items": 29
+  },
+  "messages": [
+    {
+      "Folder": "Inbox",
+      "Subject": "Insurance dates 000001",
+      "From": "priya@northgate.example",
+      "Sent": "2019-01-07T08:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 1.pdf",
+          "Size": 20850,
+          "Sha256": "f2ec4cd7e9151d040cba64b85f1acaf50f9db214e12c1cff10323f9ba0dcd6db"
+        },
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        },
+        {
+          "Name": "Cost comparison.xlsx",
+          "Size": 1638,
+          "Sha256": "8f84d04c056fc3e97704ed2f1307d69b06df38fb1244e54ed1de10d7aef4698d"
+        },
+        {
+          "Name": "Läs mig.txt",
+          "Size": 46,
+          "Sha256": "71facff0c52a0901a98de618b8f8fa1673c0af62bb9eb9a3010a1b1bd6be8ded"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Insurance dates 000002",
+      "From": "zoe@akesson.example",
+      "Sent": "2019-01-14T23:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Invoice 000003",
+      "From": "priya@northgate.example",
+      "Sent": "2019-01-22T14:40:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Invoice 000004",
+      "From": "priya@northgate.example",
+      "Sent": "2019-01-30T06:00:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Meeting agenda 000005",
+      "From": "accounts@harrow.example",
+      "Sent": "2019-02-06T21:20:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 5.pdf",
+          "Size": 20850,
+          "Sha256": "5bb27b650dae7ca4a099119d8cda0fc30e59ea92cc99580fb1b15aa6b5654112"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Delivery schedule 000006",
+      "From": "sam@okoro.example",
+      "Sent": "2019-02-14T12:40:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Meeting notes.docx",
+          "Size": 1057,
+          "Sha256": "5787c086bbdc0d3b969821485fb268f8cf83d418577822405a673ed18431419b"
+        }
+      ]
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Insurance dates 000007",
+      "From": "misaki@tanaka.example",
+      "Sent": "2019-02-22T04:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Übersicht für Zoë: naïve café 日本語 000008",
+      "From": "accounts@harrow.example",
+      "Sent": "2019-03-01T19:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Support plan 000009",
+      "From": "tom@harrow.example",
+      "Sent": "2019-03-09T10:40:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 9.pdf",
+          "Size": 20850,
+          "Sha256": "7375b1e858ba59c010fd62ce0cf9b8b9155fc2a68526fa4b7af6264fbeb4d891"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Quarterly budget 000010",
+      "From": "misaki@tanaka.example",
+      "Sent": "2019-03-17T02:00:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Läs mig.txt",
+          "Size": 46,
+          "Sha256": "71facff0c52a0901a98de618b8f8fa1673c0af62bb9eb9a3010a1b1bd6be8ded"
+        }
+      ]
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Invoice 000011",
+      "From": "zoe@akesson.example",
+      "Sent": "2019-03-24T17:20:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Cost comparison.xlsx",
+          "Size": 1638,
+          "Sha256": "8f84d04c056fc3e97704ed2f1307d69b06df38fb1244e54ed1de10d7aef4698d"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Support plan 000012",
+      "From": "ana@sousa.example",
+      "Sent": "2019-04-01T08:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Support plan 000013",
+      "From": "sam@okoro.example",
+      "Sent": "2019-04-09T00:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 13.pdf",
+          "Size": 20851,
+          "Sha256": "64935fee74cc9d387abc00367a798477d834adc946f9df2ae44b31872f136577"
+        },
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        }
+      ]
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Contract renewal 000014",
+      "From": "lena@fischer-partner.example",
+      "Sent": "2019-04-16T15:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Insurance dates 000015",
+      "From": "tom@harrow.example",
+      "Sent": "2019-04-24T06:40:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Quarterly budget 000016",
+      "From": "sam@okoro.example",
+      "Sent": "2019-05-01T22:00:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Meeting notes.docx",
+          "Size": 1057,
+          "Sha256": "5787c086bbdc0d3b969821485fb268f8cf83d418577822405a673ed18431419b"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Contract renewal 000017",
+      "From": "tom@harrow.example",
+      "Sent": "2019-05-09T13:20:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 17.pdf",
+          "Size": 20851,
+          "Sha256": "caa3e6109106b67972474e16edcb030e2e323efa7115cef8d7baa1768496004c"
+        }
+      ]
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Insurance dates 000018",
+      "From": "sam@okoro.example",
+      "Sent": "2019-05-17T04:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Meeting agenda 000019",
+      "From": "tom@harrow.example",
+      "Sent": "2019-05-24T20:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        },
+        {
+          "Name": "Läs mig.txt",
+          "Size": 46,
+          "Sha256": "71facff0c52a0901a98de618b8f8fa1673c0af62bb9eb9a3010a1b1bd6be8ded"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Support plan 000020",
+      "From": "tom@harrow.example",
+      "Sent": "2019-06-01T11:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Insurance dates 000021",
+      "From": "tom@harrow.example",
+      "Sent": "2019-06-09T02:40:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 21.pdf",
+          "Size": 20851,
+          "Sha256": "f7cc889cd94ac81924d43e090b005208652ffba8a0f58d2afc083387e776b370"
+        },
+        {
+          "Name": "Cost comparison.xlsx",
+          "Size": 1638,
+          "Sha256": "8f84d04c056fc3e97704ed2f1307d69b06df38fb1244e54ed1de10d7aef4698d"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Insurance dates 000022",
+      "From": "priya@northgate.example",
+      "Sent": "2019-06-16T18:00:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Invoice 000023",
+      "From": "tom@harrow.example",
+      "Sent": "2019-06-24T09:20:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Contract renewal 000024",
+      "From": "accounts@harrow.example",
+      "Sent": "2019-07-02T00:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Quarterly budget 000025",
+      "From": "priya@northgate.example",
+      "Sent": "2019-07-09T16:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 25.pdf",
+          "Size": 20851,
+          "Sha256": "944b76dec1d2e7d53d05dfceedfb2ed8e65885f15802a0eb142cb8162b2075b7"
+        },
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Support plan 000026",
+      "From": "misaki@tanaka.example",
+      "Sent": "2019-07-17T07:20:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Meeting notes.docx",
+          "Size": 1057,
+          "Sha256": "5787c086bbdc0d3b969821485fb268f8cf83d418577822405a673ed18431419b"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Meeting agenda 000027",
+      "From": "tom@harrow.example",
+      "Sent": "2019-07-24T22:40:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Contract renewal 000028",
+      "From": "priya@northgate.example",
+      "Sent": "2019-08-01T14:00:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Läs mig.txt",
+          "Size": 46,
+          "Sha256": "71facff0c52a0901a98de618b8f8fa1673c0af62bb9eb9a3010a1b1bd6be8ded"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Insurance dates 000029",
+      "From": "misaki@tanaka.example",
+      "Sent": "2019-08-09T05:20:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 29.pdf",
+          "Size": 20851,
+          "Sha256": "10f2d8e8b9d45547d577e8f7e957f9b42d7c13dcb79696221c5c517de0ddb11e"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Meeting agenda 000030",
+      "From": "misaki@tanaka.example",
+      "Sent": "2019-08-16T20:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Contract renewal 000031",
+      "From": "misaki@tanaka.example",
+      "Sent": "2019-08-24T12:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        },
+        {
+          "Name": "Cost comparison.xlsx",
+          "Size": 1638,
+          "Sha256": "8f84d04c056fc3e97704ed2f1307d69b06df38fb1244e54ed1de10d7aef4698d"
+        }
+      ]
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Support plan 000032",
+      "From": "misaki@tanaka.example",
+      "Sent": "2019-09-01T03:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Support plan 000033",
+      "From": "priya@northgate.example",
+      "Sent": "2019-09-08T18:40:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 33.pdf",
+          "Size": 20851,
+          "Sha256": "f1a56abc1557a88f4834b55dcb52fb8b823efd21c56e97136b2767f41997b699"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Support plan 000034",
+      "From": "misaki@tanaka.example",
+      "Sent": "2019-09-16T10:00:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Meeting agenda 000035",
+      "From": "accounts@harrow.example",
+      "Sent": "2019-09-24T01:20:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Quarterly budget 000036",
+      "From": "priya@northgate.example",
+      "Sent": "2019-10-01T16:40:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Meeting notes.docx",
+          "Size": 1057,
+          "Sha256": "5787c086bbdc0d3b969821485fb268f8cf83d418577822405a673ed18431419b"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Site visit notes 000037",
+      "From": "sam@okoro.example",
+      "Sent": "2019-10-09T08:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 37.pdf",
+          "Size": 20851,
+          "Sha256": "a69bf657a9a6f3bfa1eab870272bb6ee2231aa5f4fdaf4f4f5e9d1614045cb1d"
+        },
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        },
+        {
+          "Name": "Läs mig.txt",
+          "Size": 46,
+          "Sha256": "71facff0c52a0901a98de618b8f8fa1673c0af62bb9eb9a3010a1b1bd6be8ded"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Quarterly budget 000038",
+      "From": "tom@harrow.example",
+      "Sent": "2019-10-16T23:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Support plan 000039",
+      "From": "ana@sousa.example",
+      "Sent": "2019-10-24T14:40:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Support plan 000040",
+      "From": "accounts@harrow.example",
+      "Sent": "2019-11-01T06:00:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Invoice 000041",
+      "From": "priya@northgate.example",
+      "Sent": "2019-11-08T21:20:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 41.pdf",
+          "Size": 20851,
+          "Sha256": "4091578ce94f7fe949f24400a0626a4199fd3233b25319026c33e703f08615b4"
+        },
+        {
+          "Name": "Cost comparison.xlsx",
+          "Size": 1638,
+          "Sha256": "8f84d04c056fc3e97704ed2f1307d69b06df38fb1244e54ed1de10d7aef4698d"
+        }
+      ]
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Site visit notes 000042",
+      "From": "sam@okoro.example",
+      "Sent": "2019-11-16T12:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Contract renewal 000043",
+      "From": "misaki@tanaka.example",
+      "Sent": "2019-11-24T04:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Support plan 000044",
+      "From": "priya@northgate.example",
+      "Sent": "2019-12-01T19:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Invoice 000045",
+      "From": "priya@northgate.example",
+      "Sent": "2019-12-09T10:40:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 45.pdf",
+          "Size": 20851,
+          "Sha256": "d409851b003f28db40ea9fa0f17e594fe65cb4f5dd426c37e53824350c260b6d"
+        }
+      ]
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Invoice 000046",
+      "From": "sam@okoro.example",
+      "Sent": "2019-12-17T02:00:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Meeting notes.docx",
+          "Size": 1057,
+          "Sha256": "5787c086bbdc0d3b969821485fb268f8cf83d418577822405a673ed18431419b"
+        },
+        {
+          "Name": "Läs mig.txt",
+          "Size": 46,
+          "Sha256": "71facff0c52a0901a98de618b8f8fa1673c0af62bb9eb9a3010a1b1bd6be8ded"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Contract renewal 000047",
+      "From": "priya@northgate.example",
+      "Sent": "2019-12-24T17:20:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Support plan 000048",
+      "From": "misaki@tanaka.example",
+      "Sent": "2020-01-01T08:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Support plan 000049",
+      "From": "misaki@tanaka.example",
+      "Sent": "2020-01-09T00:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 49.pdf",
+          "Size": 20851,
+          "Sha256": "82bbac30cd27c191da67dfb5fbf55a99d36a7280692e4d4d573072d1771641d3"
+        },
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Contract renewal 000050",
+      "From": "lena@fischer-partner.example",
+      "Sent": "2020-01-16T15:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Site visit notes 000051",
+      "From": "priya@northgate.example",
+      "Sent": "2020-01-24T06:40:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Cost comparison.xlsx",
+          "Size": 1638,
+          "Sha256": "8f84d04c056fc3e97704ed2f1307d69b06df38fb1244e54ed1de10d7aef4698d"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Insurance dates 000052",
+      "From": "sam@okoro.example",
+      "Sent": "2020-01-31T22:00:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Invoice 000053",
+      "From": "priya@northgate.example",
+      "Sent": "2020-02-08T13:20:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 53.pdf",
+          "Size": 20851,
+          "Sha256": "954989078de1fa2e3f682cf07fa4ec07383e427dc326496da07390383dad743e"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Delivery schedule 000054",
+      "From": "accounts@harrow.example",
+      "Sent": "2020-02-16T04:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Meeting agenda 000055",
+      "From": "tom@harrow.example",
+      "Sent": "2020-02-23T20:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        },
+        {
+          "Name": "Läs mig.txt",
+          "Size": 46,
+          "Sha256": "71facff0c52a0901a98de618b8f8fa1673c0af62bb9eb9a3010a1b1bd6be8ded"
+        }
+      ]
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Meeting agenda 000056",
+      "From": "priya@northgate.example",
+      "Sent": "2020-03-02T11:20:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Meeting notes.docx",
+          "Size": 1057,
+          "Sha256": "5787c086bbdc0d3b969821485fb268f8cf83d418577822405a673ed18431419b"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Site visit notes 000057",
+      "From": "tom@harrow.example",
+      "Sent": "2020-03-10T02:40:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 57.pdf",
+          "Size": 20851,
+          "Sha256": "e04fded8c9733ffdac3b3b6048e6ea07031c2082c6639a1d49e4e9ab86b1c566"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Insurance dates 000058",
+      "From": "accounts@harrow.example",
+      "Sent": "2020-03-17T18:00:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Site visit notes 000059",
+      "From": "sam@okoro.example",
+      "Sent": "2020-03-25T09:20:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Meeting agenda 000060",
+      "From": "misaki@tanaka.example",
+      "Sent": "2020-04-02T00:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Quarterly budget 000061",
+      "From": "lena@fischer-partner.example",
+      "Sent": "2020-04-09T16:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 61.pdf",
+          "Size": 20851,
+          "Sha256": "a0271953b4528b1750d7485be5ad897e7366674663141d667faf07edf27b35e1"
+        },
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        },
+        {
+          "Name": "Cost comparison.xlsx",
+          "Size": 1638,
+          "Sha256": "8f84d04c056fc3e97704ed2f1307d69b06df38fb1244e54ed1de10d7aef4698d"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Insurance dates 000062",
+      "From": "tom@harrow.example",
+      "Sent": "2020-04-17T07:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Invoice 000063",
+      "From": "ana@sousa.example",
+      "Sent": "2020-04-24T22:40:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Insurance dates 000064",
+      "From": "sam@okoro.example",
+      "Sent": "2020-05-02T14:00:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Läs mig.txt",
+          "Size": 46,
+          "Sha256": "71facff0c52a0901a98de618b8f8fa1673c0af62bb9eb9a3010a1b1bd6be8ded"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Delivery schedule 000065",
+      "From": "tom@harrow.example",
+      "Sent": "2020-05-10T05:20:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 65.pdf",
+          "Size": 20851,
+          "Sha256": "1343729f55be14eec9486833c1ceb40d9312b20ac992f253b751b834596f0c10"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Meeting agenda 000066",
+      "From": "zoe@akesson.example",
+      "Sent": "2020-05-17T20:40:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Meeting notes.docx",
+          "Size": 1057,
+          "Sha256": "5787c086bbdc0d3b969821485fb268f8cf83d418577822405a673ed18431419b"
+        }
+      ]
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Delivery schedule 000067",
+      "From": "zoe@akesson.example",
+      "Sent": "2020-05-25T12:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Quarterly budget 000068",
+      "From": "misaki@tanaka.example",
+      "Sent": "2020-06-02T03:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Support plan 000069",
+      "From": "priya@northgate.example",
+      "Sent": "2020-06-09T18:40:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 69.pdf",
+          "Size": 20851,
+          "Sha256": "6715485f841d31edda733be71bda9589078e46f5b3027c5d511593bebdd47a87"
+        }
+      ]
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Delivery schedule 000070",
+      "From": "accounts@harrow.example",
+      "Sent": "2020-06-17T10:00:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Insurance dates 000071",
+      "From": "sam@okoro.example",
+      "Sent": "2020-06-25T01:20:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Cost comparison.xlsx",
+          "Size": 1638,
+          "Sha256": "8f84d04c056fc3e97704ed2f1307d69b06df38fb1244e54ed1de10d7aef4698d"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Quarterly budget 000072",
+      "From": "misaki@tanaka.example",
+      "Sent": "2020-07-02T16:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Site visit notes 000073",
+      "From": "priya@northgate.example",
+      "Sent": "2020-07-10T08:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 73.pdf",
+          "Size": 20851,
+          "Sha256": "b0c23a089088afbcfbab45c560b592bbb8f4cfd535b453c51bc9da815165c8cf"
+        },
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        },
+        {
+          "Name": "Läs mig.txt",
+          "Size": 46,
+          "Sha256": "71facff0c52a0901a98de618b8f8fa1673c0af62bb9eb9a3010a1b1bd6be8ded"
+        }
+      ]
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Invoice 000074",
+      "From": "tom@harrow.example",
+      "Sent": "2020-07-17T23:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Support plan 000075",
+      "From": "accounts@harrow.example",
+      "Sent": "2020-07-25T14:40:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Contract renewal 000076",
+      "From": "zoe@akesson.example",
+      "Sent": "2020-08-02T06:00:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Meeting notes.docx",
+          "Size": 1057,
+          "Sha256": "5787c086bbdc0d3b969821485fb268f8cf83d418577822405a673ed18431419b"
+        }
+      ]
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Contract renewal 000077",
+      "From": "lena@fischer-partner.example",
+      "Sent": "2020-08-09T21:20:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 77.pdf",
+          "Size": 20851,
+          "Sha256": "99debcb867bf574f29bd9915ca282ac2ca61cf35aacb3c462d0d1254a1bfff5c"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Site visit notes 000078",
+      "From": "lena@fischer-partner.example",
+      "Sent": "2020-08-17T12:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Insurance dates 000079",
+      "From": "lena@fischer-partner.example",
+      "Sent": "2020-08-25T04:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Quarterly budget 000080",
+      "From": "accounts@harrow.example",
+      "Sent": "2020-09-01T19:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Support plan 000081",
+      "From": "zoe@akesson.example",
+      "Sent": "2020-09-09T10:40:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 81.pdf",
+          "Size": 20851,
+          "Sha256": "37226ba0058c5c8960d8a0e6b65d150cf69519db7c517d98fd58eb1c4c87c559"
+        },
+        {
+          "Name": "Cost comparison.xlsx",
+          "Size": 1638,
+          "Sha256": "8f84d04c056fc3e97704ed2f1307d69b06df38fb1244e54ed1de10d7aef4698d"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Quarterly budget 000082",
+      "From": "priya@northgate.example",
+      "Sent": "2020-09-17T02:00:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Läs mig.txt",
+          "Size": 46,
+          "Sha256": "71facff0c52a0901a98de618b8f8fa1673c0af62bb9eb9a3010a1b1bd6be8ded"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Quarterly budget 000083",
+      "From": "priya@northgate.example",
+      "Sent": "2020-09-24T17:20:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Quarterly budget 000084",
+      "From": "sam@okoro.example",
+      "Sent": "2020-10-02T08:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Meeting agenda 000085",
+      "From": "lena@fischer-partner.example",
+      "Sent": "2020-10-10T00:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 85.pdf",
+          "Size": 20851,
+          "Sha256": "acfdeede03cef21bfe165428d3a3913ece40576ad3674c246150d7a36f286369"
+        },
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Contract renewal 000086",
+      "From": "misaki@tanaka.example",
+      "Sent": "2020-10-17T15:20:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Meeting notes.docx",
+          "Size": 1057,
+          "Sha256": "5787c086bbdc0d3b969821485fb268f8cf83d418577822405a673ed18431419b"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Quarterly budget 000087",
+      "From": "zoe@akesson.example",
+      "Sent": "2020-10-25T06:40:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Insurance dates 000088",
+      "From": "sam@okoro.example",
+      "Sent": "2020-11-01T22:00:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Support plan 000089",
+      "From": "priya@northgate.example",
+      "Sent": "2020-11-09T13:20:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 89.pdf",
+          "Size": 20851,
+          "Sha256": "2b5cb70c967e14a853dc75193fc6f4eb61d652e7ac058ac36722d6f2d83833ce"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Contract renewal 000090",
+      "From": "ana@sousa.example",
+      "Sent": "2020-11-17T04:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Site visit notes 000091",
+      "From": "ana@sousa.example",
+      "Sent": "2020-11-24T20:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        },
+        {
+          "Name": "Cost comparison.xlsx",
+          "Size": 1638,
+          "Sha256": "8f84d04c056fc3e97704ed2f1307d69b06df38fb1244e54ed1de10d7aef4698d"
+        },
+        {
+          "Name": "Läs mig.txt",
+          "Size": 46,
+          "Sha256": "71facff0c52a0901a98de618b8f8fa1673c0af62bb9eb9a3010a1b1bd6be8ded"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Insurance dates 000092",
+      "From": "tom@harrow.example",
+      "Sent": "2020-12-02T11:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Invoice 000093",
+      "From": "zoe@akesson.example",
+      "Sent": "2020-12-10T02:40:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 93.pdf",
+          "Size": 20851,
+          "Sha256": "efd78e8a191e77a07bf653ef9bb956eed8f0b92e101024010249ef8208b807de"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Meeting agenda 000094",
+      "From": "ana@sousa.example",
+      "Sent": "2020-12-17T18:00:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Support plan 000095",
+      "From": "accounts@harrow.example",
+      "Sent": "2020-12-25T09:20:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Site visit notes 000096",
+      "From": "ana@sousa.example",
+      "Sent": "2021-01-02T00:40:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Meeting notes.docx",
+          "Size": 1057,
+          "Sha256": "5787c086bbdc0d3b969821485fb268f8cf83d418577822405a673ed18431419b"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Support plan 000097",
+      "From": "misaki@tanaka.example",
+      "Sent": "2021-01-09T16:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 97.pdf",
+          "Size": 20851,
+          "Sha256": "bf47839bc752e03617cdea971c97b5bd921db712aa3a3ec7a96ec8c819e11da4"
+        },
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        }
+      ]
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Invoice 000098",
+      "From": "accounts@harrow.example",
+      "Sent": "2021-01-17T07:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Quarterly budget 000099",
+      "From": "misaki@tanaka.example",
+      "Sent": "2021-01-24T22:40:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Site visit notes 000100",
+      "From": "priya@northgate.example",
+      "Sent": "2021-02-01T14:00:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Läs mig.txt",
+          "Size": 46,
+          "Sha256": "71facff0c52a0901a98de618b8f8fa1673c0af62bb9eb9a3010a1b1bd6be8ded"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Insurance dates 000101",
+      "From": "ana@sousa.example",
+      "Sent": "2021-02-09T05:20:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 101.pdf",
+          "Size": 20852,
+          "Sha256": "7dd8c51d4bebd5b5c5a7eec4f8b04dc89625c146f8bb4ba89dddff6a3851398f"
+        },
+        {
+          "Name": "Cost comparison.xlsx",
+          "Size": 1638,
+          "Sha256": "8f84d04c056fc3e97704ed2f1307d69b06df38fb1244e54ed1de10d7aef4698d"
+        }
+      ]
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Meeting agenda 000102",
+      "From": "sam@okoro.example",
+      "Sent": "2021-02-16T20:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Meeting agenda 000103",
+      "From": "priya@northgate.example",
+      "Sent": "2021-02-24T12:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Support plan 000104",
+      "From": "priya@northgate.example",
+      "Sent": "2021-03-04T03:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Meeting agenda 000105",
+      "From": "lena@fischer-partner.example",
+      "Sent": "2021-03-11T18:40:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 105.pdf",
+          "Size": 20852,
+          "Sha256": "f71e4cec83cd92a834a658e6152b24e502ab412f1cc12bcff258e1396d46f431"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Site visit notes 000106",
+      "From": "sam@okoro.example",
+      "Sent": "2021-03-19T10:00:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Meeting notes.docx",
+          "Size": 1057,
+          "Sha256": "5787c086bbdc0d3b969821485fb268f8cf83d418577822405a673ed18431419b"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Delivery schedule 000107",
+      "From": "priya@northgate.example",
+      "Sent": "2021-03-27T01:20:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Delivery schedule 000108",
+      "From": "sam@okoro.example",
+      "Sent": "2021-04-03T16:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Site visit notes 000109",
+      "From": "misaki@tanaka.example",
+      "Sent": "2021-04-11T08:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 109.pdf",
+          "Size": 20852,
+          "Sha256": "7eb5c8d5044e1192ca1454a0c7a1d80cab663b5dacebe6a71f08367e8d853d8a"
+        },
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        },
+        {
+          "Name": "Läs mig.txt",
+          "Size": 46,
+          "Sha256": "71facff0c52a0901a98de618b8f8fa1673c0af62bb9eb9a3010a1b1bd6be8ded"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Support plan 000110",
+      "From": "sam@okoro.example",
+      "Sent": "2021-04-18T23:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Support plan 000111",
+      "From": "ana@sousa.example",
+      "Sent": "2021-04-26T14:40:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Cost comparison.xlsx",
+          "Size": 1638,
+          "Sha256": "8f84d04c056fc3e97704ed2f1307d69b06df38fb1244e54ed1de10d7aef4698d"
+        }
+      ]
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Support plan 000112",
+      "From": "zoe@akesson.example",
+      "Sent": "2021-05-04T06:00:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Insurance dates 000113",
+      "From": "tom@harrow.example",
+      "Sent": "2021-05-11T21:20:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 113.pdf",
+          "Size": 20852,
+          "Sha256": "abf179265cc1a6bed1e7a3fce8dccaf98e3cacff471ac6dddbd499669649d90f"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Quarterly budget 000114",
+      "From": "misaki@tanaka.example",
+      "Sent": "2021-05-19T12:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Site visit notes 000115",
+      "From": "lena@fischer-partner.example",
+      "Sent": "2021-05-27T04:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        }
+      ]
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Insurance dates 000116",
+      "From": "sam@okoro.example",
+      "Sent": "2021-06-03T19:20:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Meeting notes.docx",
+          "Size": 1057,
+          "Sha256": "5787c086bbdc0d3b969821485fb268f8cf83d418577822405a673ed18431419b"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Site visit notes 000117",
+      "From": "accounts@harrow.example",
+      "Sent": "2021-06-11T10:40:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 117.pdf",
+          "Size": 20852,
+          "Sha256": "641885bc892300c6dba627de516670325e886b68656f7c8bffb55fe56481df06"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Quarterly budget 000118",
+      "From": "zoe@akesson.example",
+      "Sent": "2021-06-19T02:00:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Läs mig.txt",
+          "Size": 46,
+          "Sha256": "71facff0c52a0901a98de618b8f8fa1673c0af62bb9eb9a3010a1b1bd6be8ded"
+        }
+      ]
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Delivery schedule 000119",
+      "From": "zoe@akesson.example",
+      "Sent": "2021-06-26T17:20:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Site visit notes 000120",
+      "From": "sam@okoro.example",
+      "Sent": "2021-07-04T08:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Delivery schedule 000121",
+      "From": "misaki@tanaka.example",
+      "Sent": "2021-07-12T00:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 121.pdf",
+          "Size": 20852,
+          "Sha256": "8f6b4153d1dfbe59f2a942eed2350a1e4d91f561997ff07cbc145185be2f05ed"
+        },
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        },
+        {
+          "Name": "Cost comparison.xlsx",
+          "Size": 1638,
+          "Sha256": "8f84d04c056fc3e97704ed2f1307d69b06df38fb1244e54ed1de10d7aef4698d"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Support plan 000122",
+      "From": "accounts@harrow.example",
+      "Sent": "2021-07-19T15:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Quarterly budget 000123",
+      "From": "sam@okoro.example",
+      "Sent": "2021-07-27T06:40:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Contract renewal 000124",
+      "From": "misaki@tanaka.example",
+      "Sent": "2021-08-03T22:00:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Site visit notes 000125",
+      "From": "lena@fischer-partner.example",
+      "Sent": "2021-08-11T13:20:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 125.pdf",
+          "Size": 20852,
+          "Sha256": "8500b1092784bece340d791728f151ceda4eb9ac36d4d868753ab61bec2dcee7"
+        }
+      ]
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Invoice 000126",
+      "From": "tom@harrow.example",
+      "Sent": "2021-08-19T04:40:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Meeting notes.docx",
+          "Size": 1057,
+          "Sha256": "5787c086bbdc0d3b969821485fb268f8cf83d418577822405a673ed18431419b"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Delivery schedule 000127",
+      "From": "accounts@harrow.example",
+      "Sent": "2021-08-26T20:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        },
+        {
+          "Name": "Läs mig.txt",
+          "Size": 46,
+          "Sha256": "71facff0c52a0901a98de618b8f8fa1673c0af62bb9eb9a3010a1b1bd6be8ded"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Support plan 000128",
+      "From": "misaki@tanaka.example",
+      "Sent": "2021-09-03T11:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Contract renewal 000129",
+      "From": "misaki@tanaka.example",
+      "Sent": "2021-09-11T02:40:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 129.pdf",
+          "Size": 20852,
+          "Sha256": "6b3200051b194b0f59ad90ad29ae2a0225a9c040d1ce3fccb1a620d8a5e837aa"
+        }
+      ]
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Contract renewal 000130",
+      "From": "priya@northgate.example",
+      "Sent": "2021-09-18T18:00:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Support plan 000131",
+      "From": "sam@okoro.example",
+      "Sent": "2021-09-26T09:20:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Cost comparison.xlsx",
+          "Size": 1638,
+          "Sha256": "8f84d04c056fc3e97704ed2f1307d69b06df38fb1244e54ed1de10d7aef4698d"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Site visit notes 000132",
+      "From": "misaki@tanaka.example",
+      "Sent": "2021-10-04T00:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Delivery schedule 000133",
+      "From": "ana@sousa.example",
+      "Sent": "2021-10-11T16:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 133.pdf",
+          "Size": 20852,
+          "Sha256": "99267dd6b9047fcb350ce66f0abbfa52006fc3ea332d6c1e02a2ce3441b872bc"
+        },
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Invoice 000134",
+      "From": "misaki@tanaka.example",
+      "Sent": "2021-10-19T07:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Invoice 000135",
+      "From": "ana@sousa.example",
+      "Sent": "2021-10-26T22:40:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Delivery schedule 000136",
+      "From": "sam@okoro.example",
+      "Sent": "2021-11-03T14:00:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Meeting notes.docx",
+          "Size": 1057,
+          "Sha256": "5787c086bbdc0d3b969821485fb268f8cf83d418577822405a673ed18431419b"
+        },
+        {
+          "Name": "Läs mig.txt",
+          "Size": 46,
+          "Sha256": "71facff0c52a0901a98de618b8f8fa1673c0af62bb9eb9a3010a1b1bd6be8ded"
+        }
+      ]
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Invoice 000137",
+      "From": "zoe@akesson.example",
+      "Sent": "2021-11-11T05:20:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 137.pdf",
+          "Size": 20852,
+          "Sha256": "1cc752f1fa465a97acff87dabb3e188f3525ff1a57adcfef6306507dab4d473b"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Contract renewal 000138",
+      "From": "accounts@harrow.example",
+      "Sent": "2021-11-18T20:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Support plan 000139",
+      "From": "lena@fischer-partner.example",
+      "Sent": "2021-11-26T12:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        }
+      ]
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Insurance dates 000140",
+      "From": "lena@fischer-partner.example",
+      "Sent": "2021-12-04T03:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Site visit notes 000141",
+      "From": "priya@northgate.example",
+      "Sent": "2021-12-11T18:40:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 141.pdf",
+          "Size": 20852,
+          "Sha256": "d9b00d4931f9e377c2594ac7da7cc9b68a8fd519a09508b1ea3a3b0939dbb116"
+        },
+        {
+          "Name": "Cost comparison.xlsx",
+          "Size": 1638,
+          "Sha256": "8f84d04c056fc3e97704ed2f1307d69b06df38fb1244e54ed1de10d7aef4698d"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Support plan 000142",
+      "From": "priya@northgate.example",
+      "Sent": "2021-12-19T10:00:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Meeting agenda 000143",
+      "From": "tom@harrow.example",
+      "Sent": "2021-12-27T01:20:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Support plan 000144",
+      "From": "zoe@akesson.example",
+      "Sent": "2022-01-03T16:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Delivery schedule 000145",
+      "From": "priya@northgate.example",
+      "Sent": "2022-01-11T08:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 145.pdf",
+          "Size": 20852,
+          "Sha256": "fb1b238a5b8562655a95e20caeef8c2a052746d0c0ebc96618b8b5f4bc8c5124"
+        },
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        },
+        {
+          "Name": "Läs mig.txt",
+          "Size": 46,
+          "Sha256": "71facff0c52a0901a98de618b8f8fa1673c0af62bb9eb9a3010a1b1bd6be8ded"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Meeting agenda 000146",
+      "From": "accounts@harrow.example",
+      "Sent": "2022-01-18T23:20:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Meeting notes.docx",
+          "Size": 1057,
+          "Sha256": "5787c086bbdc0d3b969821485fb268f8cf83d418577822405a673ed18431419b"
+        }
+      ]
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Support plan 000147",
+      "From": "ana@sousa.example",
+      "Sent": "2022-01-26T14:40:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Insurance dates 000148",
+      "From": "lena@fischer-partner.example",
+      "Sent": "2022-02-03T06:00:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Support plan 000149",
+      "From": "zoe@akesson.example",
+      "Sent": "2022-02-10T21:20:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 149.pdf",
+          "Size": 20852,
+          "Sha256": "83b616611b62609d5066045ebb05a2cc39f0938e1aea83070b5e199ab2db0484"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Site visit notes 000150",
+      "From": "priya@northgate.example",
+      "Sent": "2022-02-18T12:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Delivery schedule 000151",
+      "From": "misaki@tanaka.example",
+      "Sent": "2022-02-26T04:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        },
+        {
+          "Name": "Cost comparison.xlsx",
+          "Size": 1638,
+          "Sha256": "8f84d04c056fc3e97704ed2f1307d69b06df38fb1244e54ed1de10d7aef4698d"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Delivery schedule 000152",
+      "From": "accounts@harrow.example",
+      "Sent": "2022-03-05T19:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Delivery schedule 000153",
+      "From": "sam@okoro.example",
+      "Sent": "2022-03-13T10:40:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 153.pdf",
+          "Size": 20852,
+          "Sha256": "6d974df840443eb79ee2cb4962639a6a5c9b08588f97aa4a7a90eb200a9f481a"
+        }
+      ]
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Meeting agenda 000154",
+      "From": "lena@fischer-partner.example",
+      "Sent": "2022-03-21T02:00:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Läs mig.txt",
+          "Size": 46,
+          "Sha256": "71facff0c52a0901a98de618b8f8fa1673c0af62bb9eb9a3010a1b1bd6be8ded"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Insurance dates 000155",
+      "From": "lena@fischer-partner.example",
+      "Sent": "2022-03-28T17:20:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Meeting agenda 000156",
+      "From": "sam@okoro.example",
+      "Sent": "2022-04-05T08:40:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Meeting notes.docx",
+          "Size": 1057,
+          "Sha256": "5787c086bbdc0d3b969821485fb268f8cf83d418577822405a673ed18431419b"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Delivery schedule 000157",
+      "From": "lena@fischer-partner.example",
+      "Sent": "2022-04-13T00:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 157.pdf",
+          "Size": 20852,
+          "Sha256": "3a9cc73121d3e53096b0dece17e1cfab883bd5990b784d2f9d6d9c8a55238782"
+        },
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        }
+      ]
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Quarterly budget 000158",
+      "From": "zoe@akesson.example",
+      "Sent": "2022-04-20T15:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Delivery schedule 000159",
+      "From": "accounts@harrow.example",
+      "Sent": "2022-04-28T06:40:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Invoice 000160",
+      "From": "tom@harrow.example",
+      "Sent": "2022-05-05T22:00:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Quarterly budget 000161",
+      "From": "lena@fischer-partner.example",
+      "Sent": "2022-05-13T13:20:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 161.pdf",
+          "Size": 20852,
+          "Sha256": "ec8367623c1e640c60706eb51137441d63c0159e4d9973ba6c9c0fcf4abbcf29"
+        },
+        {
+          "Name": "Cost comparison.xlsx",
+          "Size": 1638,
+          "Sha256": "8f84d04c056fc3e97704ed2f1307d69b06df38fb1244e54ed1de10d7aef4698d"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Meeting agenda 000162",
+      "From": "priya@northgate.example",
+      "Sent": "2022-05-21T04:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Contract renewal 000163",
+      "From": "accounts@harrow.example",
+      "Sent": "2022-05-28T20:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        },
+        {
+          "Name": "Läs mig.txt",
+          "Size": 46,
+          "Sha256": "71facff0c52a0901a98de618b8f8fa1673c0af62bb9eb9a3010a1b1bd6be8ded"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Site visit notes 000164",
+      "From": "tom@harrow.example",
+      "Sent": "2022-06-05T11:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Meeting agenda 000165",
+      "From": "priya@northgate.example",
+      "Sent": "2022-06-13T02:40:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 165.pdf",
+          "Size": 20852,
+          "Sha256": "2cbbb2892edc8baa5cc51b10048c82c1359ac67424a55b86606f08e6ee469bbc"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Support plan 000166",
+      "From": "accounts@harrow.example",
+      "Sent": "2022-06-20T18:00:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Meeting notes.docx",
+          "Size": 1057,
+          "Sha256": "5787c086bbdc0d3b969821485fb268f8cf83d418577822405a673ed18431419b"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Quarterly budget 000167",
+      "From": "misaki@tanaka.example",
+      "Sent": "2022-06-28T09:20:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Delivery schedule 000168",
+      "From": "lena@fischer-partner.example",
+      "Sent": "2022-07-06T00:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Contract renewal 000169",
+      "From": "tom@harrow.example",
+      "Sent": "2022-07-13T16:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 169.pdf",
+          "Size": 20852,
+          "Sha256": "da0bfc7c64067d10860eafa3d23c23cb21234e0a79b38350ef53ffc1e6163cb9"
+        },
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Quarterly budget 000170",
+      "From": "tom@harrow.example",
+      "Sent": "2022-07-21T07:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Meeting agenda 000171",
+      "From": "zoe@akesson.example",
+      "Sent": "2022-07-28T22:40:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Cost comparison.xlsx",
+          "Size": 1638,
+          "Sha256": "8f84d04c056fc3e97704ed2f1307d69b06df38fb1244e54ed1de10d7aef4698d"
+        }
+      ]
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Quarterly budget 000172",
+      "From": "lena@fischer-partner.example",
+      "Sent": "2022-08-05T14:00:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Läs mig.txt",
+          "Size": 46,
+          "Sha256": "71facff0c52a0901a98de618b8f8fa1673c0af62bb9eb9a3010a1b1bd6be8ded"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Insurance dates 000173",
+      "From": "zoe@akesson.example",
+      "Sent": "2022-08-13T05:20:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 173.pdf",
+          "Size": 20852,
+          "Sha256": "3ccebf2c130980c7de4498a97e517ee92397060b5806ec4a472d3e50db700539"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Delivery schedule 000174",
+      "From": "misaki@tanaka.example",
+      "Sent": "2022-08-20T20:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Delivery schedule 000175",
+      "From": "ana@sousa.example",
+      "Sent": "2022-08-28T12:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Contract renewal 000176",
+      "From": "priya@northgate.example",
+      "Sent": "2022-09-05T03:20:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Meeting notes.docx",
+          "Size": 1057,
+          "Sha256": "5787c086bbdc0d3b969821485fb268f8cf83d418577822405a673ed18431419b"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Support plan 000177",
+      "From": "sam@okoro.example",
+      "Sent": "2022-09-12T18:40:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 177.pdf",
+          "Size": 20852,
+          "Sha256": "a171f8b83619dabcbff110e4effce5635536d04110432c1bf16273cda2809a5b"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Invoice 000178",
+      "From": "misaki@tanaka.example",
+      "Sent": "2022-09-20T10:00:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Support plan 000179",
+      "From": "priya@northgate.example",
+      "Sent": "2022-09-28T01:20:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Delivery schedule 000180",
+      "From": "zoe@akesson.example",
+      "Sent": "2022-10-05T16:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Site visit notes 000181",
+      "From": "tom@harrow.example",
+      "Sent": "2022-10-13T08:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 181.pdf",
+          "Size": 20852,
+          "Sha256": "9532ca9f865d05c8e8aaceb0f4002be520bb7392d72975039631242d16845eb1"
+        },
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        },
+        {
+          "Name": "Cost comparison.xlsx",
+          "Size": 1638,
+          "Sha256": "8f84d04c056fc3e97704ed2f1307d69b06df38fb1244e54ed1de10d7aef4698d"
+        },
+        {
+          "Name": "Läs mig.txt",
+          "Size": 46,
+          "Sha256": "71facff0c52a0901a98de618b8f8fa1673c0af62bb9eb9a3010a1b1bd6be8ded"
+        }
+      ]
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Contract renewal 000182",
+      "From": "sam@okoro.example",
+      "Sent": "2022-10-20T23:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Contract renewal 000183",
+      "From": "tom@harrow.example",
+      "Sent": "2022-10-28T14:40:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Contract renewal 000184",
+      "From": "priya@northgate.example",
+      "Sent": "2022-11-05T06:00:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Support plan 000185",
+      "From": "ana@sousa.example",
+      "Sent": "2022-11-12T21:20:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 185.pdf",
+          "Size": 20852,
+          "Sha256": "33a82c04fd05859bbd5e36ed5db8693b37f7a154557d6db9f8970f450beebbfb"
+        }
+      ]
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Delivery schedule 000186",
+      "From": "tom@harrow.example",
+      "Sent": "2022-11-20T12:40:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Meeting notes.docx",
+          "Size": 1057,
+          "Sha256": "5787c086bbdc0d3b969821485fb268f8cf83d418577822405a673ed18431419b"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Contract renewal 000187",
+      "From": "sam@okoro.example",
+      "Sent": "2022-11-28T04:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Site visit notes 000188",
+      "From": "misaki@tanaka.example",
+      "Sent": "2022-12-05T19:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Contract renewal 000189",
+      "From": "misaki@tanaka.example",
+      "Sent": "2022-12-13T10:40:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 189.pdf",
+          "Size": 20852,
+          "Sha256": "b96669bc894be6e36995a678a1a8551205daf850566409927b05f2fd404834be"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Contract renewal 000190",
+      "From": "lena@fischer-partner.example",
+      "Sent": "2022-12-21T02:00:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Läs mig.txt",
+          "Size": 46,
+          "Sha256": "71facff0c52a0901a98de618b8f8fa1673c0af62bb9eb9a3010a1b1bd6be8ded"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Contract renewal 000191",
+      "From": "ana@sousa.example",
+      "Sent": "2022-12-28T17:20:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Cost comparison.xlsx",
+          "Size": 1638,
+          "Sha256": "8f84d04c056fc3e97704ed2f1307d69b06df38fb1244e54ed1de10d7aef4698d"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Meeting agenda 000192",
+      "From": "tom@harrow.example",
+      "Sent": "2023-01-05T08:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Support plan 000193",
+      "From": "lena@fischer-partner.example",
+      "Sent": "2023-01-13T00:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 193.pdf",
+          "Size": 20852,
+          "Sha256": "18495906d6a7b86c051423cb1e05c52f1f4d7901140a1ed1752bc8dd4f7c76ab"
+        },
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        }
+      ]
+    },
+    {
+      "Folder": "Archive/2019",
+      "Subject": "Contract renewal 000194",
+      "From": "lena@fischer-partner.example",
+      "Sent": "2023-01-20T15:20:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Archive/2020",
+      "Subject": "Support plan 000195",
+      "From": "accounts@harrow.example",
+      "Sent": "2023-01-28T06:40:00Z",
+      "Html": true,
+      "Attachments": []
+    },
+    {
+      "Folder": "Projects/Harbour office",
+      "Subject": "Meeting agenda 000196",
+      "From": "sam@okoro.example",
+      "Sent": "2023-02-04T22:00:00Z",
+      "Html": false,
+      "Attachments": [
+        {
+          "Name": "Meeting notes.docx",
+          "Size": 1057,
+          "Sha256": "5787c086bbdc0d3b969821485fb268f8cf83d418577822405a673ed18431419b"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox",
+      "Subject": "Invoice 000197",
+      "From": "zoe@akesson.example",
+      "Sent": "2023-02-12T13:20:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Renewal terms 197.pdf",
+          "Size": 20852,
+          "Sha256": "dc36fc83a5049be715b4e7f4ef9b23cf7ccdec75def3d35d966b9b5e95907808"
+        }
+      ]
+    },
+    {
+      "Folder": "Inbox/Contracts",
+      "Subject": "Support plan 000198",
+      "From": "sam@okoro.example",
+      "Sent": "2023-02-20T04:40:00Z",
+      "Html": false,
+      "Attachments": []
+    },
+    {
+      "Folder": "Inbox/Contracts/2022",
+      "Subject": "Contract renewal 000199",
+      "From": "lena@fischer-partner.example",
+      "Sent": "2023-02-27T20:00:00Z",
+      "Html": true,
+      "Attachments": [
+        {
+          "Name": "Signature page.png",
+          "Size": 1133,
+          "Sha256": "ba6e0eda3863c1629a5eb3c5509bd2995c17ab111b92e9853f0ce6813ccaa784"
+        },
+        {
+          "Name": "Läs mig.txt",
+          "Size": 46,
+          "Sha256": "71facff0c52a0901a98de618b8f8fa1673c0af62bb9eb9a3010a1b1bd6be8ded"
+        }
+      ]
+    },
+    {
+      "Folder": "Sent Items",
+      "Subject": "Meeting agenda 000200",
+      "From": "zoe@akesson.example",
+      "Sent": "2023-03-07T11:20:00Z",
+      "Html": false,
+      "Attachments": []
+    }
+  ]
+}

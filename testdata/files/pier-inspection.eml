@@ -1,0 +1,36 @@
+From: Priya Raman <priya@harbour.example>
+To: Tom Okafor <tom@harbour.example>
+Subject: Fwd: Pier inspection
+Date: Thu, 12 Mar 2026 09:26:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary=a
+
+--a
+Content-Type: text/plain
+
+The two emails from the inspector are attached.
+--a
+Content-Type: message/rfc822
+Content-Disposition: attachment; filename="Pier inspection.eml"
+
+From: Lena Fischer <lena@survey.example>
+To: Priya Raman <priya@harbour.example>
+Subject: Pier inspection
+Date: Wed, 11 Mar 2026 15:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary=b
+
+--b
+Content-Type: text/plain
+
+Notes below, and my first email is inside.
+--b
+Content-Type: message/rfc822
+
+From: Lena Fischer <lena@survey.example>
+Subject: First visit
+Date: Tue, 10 Mar 2026 15:00:00 +0000
+
+The third post is loose.
+--b--
+--a--

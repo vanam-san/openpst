@@ -1,0 +1,26 @@
+From: Priya Nair <priya@harbour.example>
+To: Tom Okoro <tom@okoro.example>
+Date: Tue, 5 Mar 2024 10:00:00 +0000
+Message-ID: <encrypted@harbour.example>
+MIME-Version: 1.0
+Subject: Encrypted berth plan
+MIME-Version: 1.0
+Content-Disposition: attachment; filename="smime.p7m"
+Content-Type: application/pkcs7-mime; smime-type=enveloped-data; name="smime.p7m"
+Content-Transfer-Encoding: base64
+
+MIIClQYJKoZIhvcNAQcDoIIChjCCAoICAQAxggFJMIIBRQIBADAtMBUxEzARBgNV
+BAMMClByaXlhIE5haXICFD1bhx+Zt93RDNguSsrO9XECmsu9MA0GCSqGSIb3DQEB
+AQUABIIBAG1DPmMrUOnA3ExVh8HDCMkTtXurEogrCzt3q294zKDbI0ZAlpuiY1r+
+HtTofC+ObN790H6J0bZ9S+KTzjYYEEfu4i5MBcjiiy1Q0V+77viWJ4KdukA+KEEZ
+CqWFxYH529x3ny1yoj/RDf8d5VmSYnzTMojqw5j03Esm2QcV9tIpu/LTzrTifJAI
+94KppfpnZch0mrEQEL6XbeW7sxN3HJ5+NCExSnL1Mt97mbcOfT3EeZk02dABCfkv
+jo309Vcb56P+MLL5rdyTYtO4uuRUOXdoGjpHoeBHjEHrxP2egmoxJwpknbQLGsPs
+GNPQM25uvSA1j9M8T6V1yzkYV2kzt74wggEuBgkqhkiG9w0BBwEwHQYJYIZIAWUD
+BAEqBBDEt4/yHbktDU4ILc6vw138gIIBAIPx10RmrpmnVoGci24itA3/bOcprQP/
+Tf+5S1y6ltHofDiCM1xlQ33SpI3j4aRyUtQ1GFRmn3QhC67QNIka1QjXxaT5R3YU
+fgHZlzoFuTgoYAWFWNYn1hjmGQ4c4nMn8/bQW35gAUFoAZ9jDFHIvGu+8iekki4K
+jCkV2EjxfGCT9CshxylDC0ZeAffP7+2FTkEfWokxJbqgBmn8KRkM3/Q+ygK6S3z6
+ecgYkoCgVF9k6pTQU4aRW4YdBVIs8bV9wWfemIjuLgfWalzcyLxAQV/83hhABNBo
+3NfD1Da4R+BPCPFZe9fzd6MaH+G3p4tXwMoq4j6rQ5jNBWyDo8+fItU=
+
