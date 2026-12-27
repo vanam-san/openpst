@@ -2,9 +2,9 @@
 
 The history is complete.
 
-## Version 1.1.0 (not committed yet)
+## `79b47da` chore(release): v1.1.0
 
-Reads MSG files in full, protects source files from being saved over, reports more damage, opens `winmail.dat`, keeps attachment dates, lists Cc, saves plain text, prints whole emails, and names releases `OpenPST_<version>_x64-setup.exe` with `SHA256SUMS.txt`. The commit ID is added on the next refresh, because it is assigned after this is written.
+Reads MSG files in full, protects source files from being saved over, reports more damage, opens `winmail.dat`, keeps attachment dates, lists Cc, saves plain text, prints whole emails, and names releases `OpenPST_<version>_x64-setup.exe` with `SHA256SUMS.txt`.
 
 | Path | Status | What changed |
 | --- | --- | --- |

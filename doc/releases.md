@@ -1,6 +1,6 @@
 # Release log
 
-## 1.1.0 (not released yet)
+## 1.1.0 (2026-12-27)
 
 Reads everything stored in MSG files, so contacts, calendar items, tasks and notes in them are recognised. Opens `winmail.dat`, keeps the dates of attachments, adds a Cc column, saves emails as plain text, and has clearer **Save as** and **Print** buttons, shortcuts and right-click menus. Prints wide and long emails in full. Never saves over a file it has open, and reports more kinds of damage.
 
