@@ -55,7 +55,7 @@ func run(args []string, in *os.File, out, log io.Writer) error {
 	target := set.String("to", "", "folder to save in (default \"<file> export\" beside the file)")
 	only := set.Bool("only", false, "leave out the folders inside")
 	flat := set.Bool("flat", false, "save everything in one folder")
-	set.StringVar(&o.Format, "format", o.Format, "html, eml, msg or original")
+	set.StringVar(&o.Format, "format", o.Format, "html, eml, msg, txt or original")
 	set.StringVar(&o.Name, "name", o.Name, "pattern for file names")
 	set.BoolVar(&o.Files, "files", false, "also save each email's attachments as files")
 	set.BoolVar(&o.Hidden, "hidden", false, "also save attachments that Outlook does not show")

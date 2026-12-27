@@ -35,8 +35,9 @@ Capital letters and accents make no difference. Use the buttons beside the searc
 
 - The numbers beside a folder are its unread items, in a coloured circle, and all its items.
 - **Show hidden folders** adds the folders that Outlook keeps for itself.
-- Select a column title to sort by it. Select it again to turn the order around.
-- **Filter this folder** shows only items whose subject, sender or recipients hold your words.
+- Select a column title to sort by it. Select it again to turn the order around. The Cc column is hidden when there is little room.
+- **Filter this folder** shows only items whose subject, sender or recipients (To and Cc) hold your words.
+- Right-click an item to print it or save it. This also works in search results.
 - **Layout** puts the email below the list, or beside it in three columns.
 - **Information** shows everything stored with the selected folder or item. Select a line to read what it means. **CSV** saves it all as a table.
 
@@ -48,9 +49,11 @@ Drag the lines between the parts to resize them. OpenPST remembers your layout.
 
 **Recipients** lists everyone in the email, with the sender. **Headers** shows the technical headers. **Properties** shows everything else Outlook saved with the email, with an explanation of each line. A notice tells you when remote images or scripts were blocked. There is no way to load them, because loading a remote image tells the sender that you opened the email.
 
-If an email is attached to the email, select **Open** to read it in a tab of its own. **Outermost message** goes back to the first one.
+If an email is attached to the email, select **Open** to read it in a tab of its own. **Outermost message** goes back to the first one. This also works for `winmail.dat`, a file in which some Outlook emails arrive packed. **Save** still gives you that file as it was.
 
 If part of a file is damaged, OpenPST shows what it can still read and marks the email.
+
+A grey line above the text points out when an email has more than one From line, or when the sender shown is not the one in its headers. That can be harmless. Look at **Headers** to decide for yourself.
 
 ### Signed and encrypted emails
 
@@ -60,7 +63,7 @@ An encrypted email opens if its certificate, with the private key, is installed 
 
 ## Save and export
 
-**Preview** shows an attachment inside OpenPST without starting another app. **Save** and **Save all** write attachments to your disk. Windows treats them like downloads and warns before running a program.
+**Preview** shows an attachment inside OpenPST without starting another app. **Save** and **Save all** write attachments to your disk. Windows treats them like downloads and warns before running a program. A saved file keeps its date, if the email has one for it.
 
 The **…** button beside an attachment has more:
 
@@ -69,16 +72,21 @@ The **…** button beside an attachment has more:
 
 **Show hidden** lists attachments that Outlook doesn't show, such as pictures that are part of the text.
 
-The printer button prints an email. **Export** saves it as:
+**Save as** (Ctrl+S) saves an email as:
 
 | Format | Good for |
 | --- | --- |
-| PDF | Keeping or sending a copy. This uses the Microsoft Edge that comes with Windows. |
-| Web page (HTML) | Reading in any browser. Everything is in one file. |
 | EML | Other email apps |
 | MSG | Outlook |
+| Web page (HTML) | Reading in any browser. Everything is in one file. |
+| PDF | Keeping or sending a copy. This uses the Microsoft Edge that comes with Windows. |
+| Plain text (TXT) | Reading anywhere. It starts with the subject, people, date and attachment names. |
 | Only the message text | The text exactly as it was stored: HTML, rich text or plain text |
 | Table of all properties (CSV) | A spreadsheet |
+
+OpenPST never saves over a mailbox or an email file that is open in it.
+
+**Print** (Ctrl+P) prints the whole email, also the parts you have to scroll to on screen. To make a PDF this way, choose **Microsoft Print to PDF** as the printer. Wide tables are made to fit the page; for very wide ones, choose landscape in the print window.
 
 ### Export a folder or a whole file
 
@@ -104,6 +112,7 @@ OpenPST checks your files when it starts.
 
 - **Moved or disconnected**: connect the drive and select **Try again**, or select **Find file** if you moved it.
 - **Changed since it was indexed**: select **Update** to index it again. Until then you search the older contents. OST files change whenever Outlook runs, so close Outlook first. After updating from an older OpenPST, this also makes contacts, calendar items, tasks and notes searchable.
+- **Needs an update**: this OpenPST finds more in the file than the one that indexed it. Search still works. Select **Update**, or **Update all** for several files.
 
 ## Your data
 

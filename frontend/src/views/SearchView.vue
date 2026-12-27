@@ -6,6 +6,7 @@ import EmailPane from '@/components/app/EmailPane.vue'
 import FilePanel from '@/components/app/FilePanel.vue'
 import FilterButton from '@/components/app/FilterButton.vue'
 import LongList from '@/components/app/LongList.vue'
+import RowMenu from '@/components/app/RowMenu.vue'
 import ScreenNav from '@/components/app/ScreenNav.vue'
 import SearchRow from '@/components/app/SearchRow.vue'
 import ThemeButton from '@/components/app/ThemeButton.vue'
@@ -236,24 +237,24 @@ const field =
           >
         </div>
         <div class="min-h-0 flex-1">
-          <LongList
-            v-if="total"
-            ref="list"
-            :total="total"
-            :selected="selected"
-            :row-height="rowHeight"
-            :label="count(total, words.one, words.many)"
-            :version="version"
-            @open="s.open"
-            @need="s.load"
-            v-slot="{ position }"
-          >
-            <SearchRow
-              :row="s.row(position)"
-              :file="names.get(s.row(position)?.source ?? 0) ?? ''"
-              :find="find"
-            />
-          </LongList>
+          <RowMenu v-if="total" :email="s.emailLoading.value ? null : email"
+            ><LongList
+              ref="list"
+              :total="total"
+              :selected="selected"
+              :row-height="rowHeight"
+              :label="count(total, words.one, words.many)"
+              :version="version"
+              @open="s.open"
+              @need="s.load"
+              v-slot="{ position }"
+            >
+              <SearchRow
+                :row="s.row(position)"
+                :file="names.get(s.row(position)?.source ?? 0) ?? ''"
+                :find="find"
+              /> </LongList
+          ></RowMenu>
           <div
             v-else-if="!busy"
             class="px-6 py-10 text-center text-muted-foreground"

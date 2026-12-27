@@ -95,7 +95,7 @@ func TestUpgrade(t *testing.T) {
 	if _, err := db.Exec(old + `PRAGMA user_version = 1;
 		INSERT INTO sources (id, path, name, size, mod_time, key, status, total, done, emails) VALUES
 			(1, 'a.pst', 'a.pst', 1, 5, '', 'ready', 2, 2, 2), (2, 'b.eml', 'b.eml', 1, 5, '', 'ready', 1, 1, 1),
-			(3, 'c.pst', 'c.pst', 1, 5, '', 'locked', 0, 0, 0), (4, 'd.pst', 'd.pst', 1, 5, '', 'waiting', 9, 4, 0);
+			(3, 'c.pst', 'c.pst', 1, 5, '', 'locked', 0, 0, 0), (4, 'd.pst', 'd.pst', 1, 5, '', 'waiting', 9, 4, 0), (5, 'E.MSG', 'E.MSG', 1, 5, '', 'ready', 1, 1, 1);
 		INSERT INTO emails (source, folder, node, subject, sender, sender_email, recipients, sent, files, damaged, snippet)
 			VALUES (1, 1, 1, 'one', '', '', '', 1, 0, 0, ''), (1, 1, 2, 'two', '', '', '', 2, 0, 0, '');
 		INSERT INTO words (rowid, subject) VALUES (1, 'one'), (2, 'two');`); err != nil {
@@ -111,8 +111,22 @@ func TestUpgrade(t *testing.T) {
 		t.Error(n)
 	}
 	list, err := x.Sources()
-	if err != nil || len(list) != 4 {
+	if err != nil || len(list) != 5 {
 		t.Fatal(list, err)
+	}
+	if list[4].Status != Changed || list[4].Error == "" {
+		t.Errorf("%+v", list[4])
+	}
+	if err := x.SetStatus(5, Ready, ""); err != nil {
+		t.Fatal(err)
+	}
+	if again, err := Open(dir); err != nil {
+		t.Error(err)
+	} else {
+		if s, _ := again.Source(5); s.Status != Ready {
+			t.Error("MSG files are marked each time")
+		}
+		again.Close()
 	}
 	if list[0].Status != Changed || list[0].Error == "" || list[1].Status != Ready || !list[1].Unlocked || list[2].Unlocked || list[3].ModTime != 0 {
 		t.Errorf("%+v", list)

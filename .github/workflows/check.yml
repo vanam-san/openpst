@@ -21,4 +21,6 @@ jobs:
       - uses: actions/upload-artifact@v6
         with:
           name: OpenPST
-          path: bin/*-setup.exe
+          path: |
+            bin/*-setup.exe
+            bin/SHA256SUMS.txt

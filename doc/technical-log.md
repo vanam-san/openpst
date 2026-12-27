@@ -2,9 +2,37 @@
 
 The history is complete.
 
-## Version 1.0.0
+## Version 1.1.0 (not committed yet)
 
-Sets the version to 1.0.0 in `build/windows/`, shortens `README.md`, and adds `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` and `SECURITY.md` (status A). Changes `AGENTS.md`, `doc/` and `.github/workflows/check.yml` to match. The commit ID is added on the next refresh, because it is assigned after this is written.
+Reads MSG files in full, protects source files from being saved over, reports more damage, opens `winmail.dat`, keeps attachment dates, lists Cc, saves plain text, prints whole emails, and names releases `OpenPST_<version>_x64-setup.exe` with `SHA256SUMS.txt`. The commit ID is added on the next refresh, because it is assigned after this is written.
+
+| Path | Status | What changed |
+| --- | --- | --- |
+| `internal/msg/read.go` | A | Reads the properties, recipients and attachments of MSG files |
+| `internal/pst/stored.go` | A | Messages held in memory, for MSG files |
+| `internal/pst/ltp.go`, `names.go`, `props.go`, `store.go` | M | Share their code with `stored.go`; Cc in lists; attachment dates |
+| `internal/mail/readmsg.go`, `readmsg_test.go` | A | Emails from MSG files; tests, and the fuzz test `FuzzMSG` |
+| `internal/mail/notices.go`, `text.go` | A | Notices about the sender; plain text copies |
+| `internal/mail/html.go`, `mail.go`, `page.go` | M | Faster cleaning of style sheets; more damage reported; rules for printing |
+| `internal/app/guard.go`, `guard_test.go` | A | Refuses to save over mailboxes and open emails |
+| `internal/app/app_test.go`, `browse.go`, `email.go`, `library.go` | M | Cc, `winmail.dat`, notices, dates, plain text |
+| `internal/index/index.go`, `index_test.go` | M | Marks MSG files of older indexes as needing an update, once |
+| `internal/disk/disk.go`, `internal/export/`, `cmd/openpst-export/main.go` | M | Dates of saved files; plain text |
+| `frontend/src/components/app/RowMenu.vue`, `frontend/src/lib/formats.ts` | A | Right-click menu; the list of formats |
+| `frontend/src/` (other files) | M | **Save as**, **Print**, shortcuts, Cc column, notices, **Update all** |
+| `build/windows/`, `Taskfile.yml`, `.github/workflows/check.yml` | M | Version 1.1.0, file names, checksums |
+| `README.md`, `AGENTS.md`, `docs/`, `doc/`, `.gitignore` | M | Documentation; test data and private files that stay out of Git |
+
+## `5a70958` docs: prepare version 1.0.0
+
+Sets the version to 1.0.0 and adds the documents for contributors.
+
+| Path | Status |
+| --- | --- |
+| `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md` | A |
+| `.github/workflows/check.yml`, `AGENTS.md`, `README.md` | M |
+| `build/windows/info.json`, `installer.nsi`, `openpst.manifest` | M |
+| `doc/releases.md`, `doc/technical-log.md` | M |
 
 ## `78b1416` feat: add OpenPST, an offline reader for Outlook email files
 

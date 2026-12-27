@@ -73,16 +73,18 @@ type Message struct {
 	Attachments []*Attachment
 	Properties  []Property
 	Problems    []string // parts that could not be read
+	Notices     []string // what may be misleading about the sender
 }
 
 // Attachment is a file attached to an email.
 type Attachment struct {
 	Name, MIME, ContentID string
 	Size                  int64
-	Inline                bool     // shown inside the message instead of in the attachment list
-	Hidden                bool     // Outlook does not list it
-	Link                  string   // where the file is, when the message holds only a link to it
-	Message               *Message // the email, when one is attached instead of a file
+	Inline                bool      // shown inside the message instead of in the attachment list
+	Hidden                bool      // Outlook does not list it
+	Link                  string    // where the file is, when the message holds only a link to it
+	Modified              time.Time // when the file was last changed, if that was stored
+	Message               *Message  // the email, when one is attached instead of a file
 	Properties            []Property
 	save                  func(io.Writer) error
 	raw                   *pst.Attachment
@@ -171,14 +173,16 @@ func FromPST(m *pst.Message) *Message {
 			inner.Properties = Properties(a.Message)
 			e := attachedEmail(a.Name, inner, a.Size)
 			e.Properties, e.raw, e.Hidden = properties(a.Properties()), a, a.Hidden
+			e.Modified = a.Modified
 			out.Attachments = append(out.Attachments, e)
 			continue
 		}
 		out.Attachments = append(out.Attachments, &Attachment{
-			Name: a.Name, MIME: a.MIME, ContentID: a.ContentID, Size: a.Size, Hidden: a.Hidden, Link: a.Link,
+			Name: a.Name, MIME: a.MIME, ContentID: a.ContentID, Size: a.Size, Hidden: a.Hidden, Link: a.Link, Modified: a.Modified,
 			Properties: properties(a.Properties()), save: a.Save, raw: a,
 		})
 	}
+	out.Notices = senderNotices(out, m)
 	out.finish()
 	return out
 }
@@ -262,6 +266,9 @@ func ReadFile(path string) (*Message, error) {
 func Parse(b []byte) (*Message, error) { return parse(b, true) }
 
 func parse(b []byte, eml bool) (*Message, error) {
+	if m := parseMSG(b); m != nil {
+		return m, nil
+	}
 	p, err := mailparse.ParseBytes(b, mailparse.Options{MaxSize: MaxFile, MaxDecoded: 2 * MaxFile, AssumeEML: eml})
 	if errors.Is(err, mailparse.ErrNotMessage) {
 		return nil, ErrNotEmail
@@ -313,6 +320,9 @@ func fromParsed(p *mailparse.Message) *Message {
 		m.From = from[0]
 	}
 	m.To, m.Cc, m.Bcc = list(p.To), list(p.Cc), list(p.Bcc)
+	if len(p.From) > 1 {
+		m.Notices = append(m.Notices, manySenders(m.From, list(p.From[1:])))
+	}
 	person := func(role string, list []Address) {
 		for _, a := range list {
 			m.People = append(m.People, Person{Role: role, Name: a.Name, Email: a.Email, Properties: []Property{}})
@@ -365,7 +375,9 @@ func fromParsed(p *mailparse.Message) *Message {
 		}
 		var inner *Message
 		if a.Message != nil {
-			inner = fromParsed(a.Message)
+			if inner = parseMSG(a.Data); inner == nil {
+				inner = fromParsed(a.Message)
+			}
 		}
 		name := a.Filename
 		if name == "" && a.Message != nil {
@@ -381,7 +393,8 @@ func fromParsed(p *mailparse.Message) *Message {
 	for _, w := range p.Warnings {
 		switch w.Code {
 		case mailparse.WarnCFBDamaged, mailparse.WarnMSGStructure, mailparse.WarnUnsplitMultipart, mailparse.WarnPartLimit,
-			mailparse.WarnDecodedLimit, mailparse.WarnNestedUnreadable, mailparse.WarnAttachmentNotExtracted, mailparse.WarnRTFDamaged:
+			mailparse.WarnDecodedLimit, mailparse.WarnNestedUnreadable, mailparse.WarnAttachmentNotExtracted, mailparse.WarnRTFDamaged,
+			mailparse.WarnInvalidBase64, mailparse.WarnTNEFDamaged:
 			m.Problems = append(m.Problems, w.Detail)
 		}
 	}

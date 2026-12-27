@@ -22,12 +22,12 @@ Search and read Outlook PST and OST files on Windows 11, without Outlook. OpenPS
 - **Read** emails inside emails in tabs, signed emails, and encrypted ones if their certificate is on your PC.
 - **Preview** PDF, picture, text, Word and Excel attachments.
 - **Inspect** everything stored with an item, with an explanation of each property.
-- **Export** to HTML, EML, MSG or CSV. Single emails can also be printed or saved as PDF.
+- **Save** emails as EML, MSG, HTML or plain text, one at a time or a whole folder. Single emails can also be printed or saved as PDF.
 - **Stay private:** no internet access, and remote images and scripts in emails are blocked.
 
 ## Install
 
-1. Download `OpenPST-1.0.0-setup.exe` from [Releases](https://github.com/vanam-san/openpst/releases).
+1. Download `OpenPST_1.1.0_x64-setup.exe` from [Releases](https://github.com/vanam-san/openpst/releases).
 2. Run it. You don't need administrator rights. The installer is not signed, so Windows SmartScreen warns about it: select **More info**, then **Run anyway**.
 
 OpenPST needs 64-bit Windows 11.

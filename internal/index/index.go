@@ -173,6 +173,27 @@ func Open(dir string) (*Index, error) {
 	return x, nil
 }
 
+// msgKinds in the application_id of an index means its MSG files were read together with their kind.
+// Version 1.0.0 listed all of them as emails. This is not a new schema version, so that 1.0.0 can still
+// open the index.
+const msgKinds = 0x4F505354
+
+// recheckMSG marks MSG files from an older index as changed, once. They stay searchable.
+func (x *Index) recheckMSG() error {
+	var id int64
+	if err := x.write.QueryRow("PRAGMA application_id").Scan(&id); err != nil || id == msgKinds {
+		return err
+	}
+	return x.tx(func(tx *sql.Tx) error {
+		if _, err := tx.Exec(`UPDATE sources SET status = ?, error = 'Update this file to find it as a contact, calendar item, task or note, if it is one.'
+			WHERE status = ? AND lower(path) LIKE '%.msg'`, Changed, Ready); err != nil {
+			return err
+		}
+		_, err := tx.Exec(fmt.Sprintf("PRAGMA application_id = %d", msgKinds))
+		return err
+	})
+}
+
 func (x *Index) prepare() error {
 	var version int
 	if err := x.write.QueryRow("PRAGMA user_version").Scan(&version); err != nil {
@@ -189,9 +210,12 @@ func (x *Index) prepare() error {
 		if err := x.tx(func(tx *sql.Tx) error {
 			_, err := tx.Exec(change + fmt.Sprintf("PRAGMA user_version = %d;", schemaVersion))
 			return err
-		}); err != nil || version == 0 {
+		}); err != nil {
 			return err
 		}
+	}
+	if err := x.recheckMSG(); err != nil {
+		return err
 	}
 	// Whatever was being read when the app closed goes back in the queue.
 	return x.tx(func(tx *sql.Tx) error {

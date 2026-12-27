@@ -188,8 +188,9 @@ type prop struct {
 // props is the property list of a store, folder, message or attachment.
 type props struct {
 	*heap
-	list []prop
-	page uint32 // code page for String8 values
+	list   []prop
+	page   uint32  // code page for String8 values
+	memory []Value // where the values are, for a Stored message
 }
 
 func (f *File) props(n node) (*props, error) {
@@ -331,6 +332,12 @@ func (p *props) writeTo(tag uint16, w io.Writer) error {
 func (p *props) size(tag uint16) int64 {
 	v, ok := p.get(tag)
 	if !ok {
+		return 0
+	}
+	if p.memory != nil {
+		if int64(v.ref()) < int64(len(p.memory)) {
+			return p.memory[v.ref()].Size
+		}
 		return 0
 	}
 	if v.ref()&0x1f == 0 {

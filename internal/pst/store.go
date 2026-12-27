@@ -218,12 +218,12 @@ func (f *File) Folders() []Folder {
 
 // Row is what a list shows about an item.
 type Row struct {
-	ID                       NID
-	Class, Subject, From, To string
-	Date                     time.Time
-	Size                     int64
-	Unread, Files            bool
-	Importance               int // 0 low, 1 normal, 2 high
+	ID                           NID
+	Class, Subject, From, To, Cc string
+	Date                         time.Time
+	Size                         int64
+	Unread, Files                bool
+	Importance                   int // 0 low, 1 normal, 2 high
 }
 
 // List returns the items of a folder from its table of contents, without opening each one.
@@ -249,12 +249,12 @@ func (f *File) List(folder NID) ([]Row, error) {
 			}
 			e := Row{
 				ID: NID(r.id), Class: r.str(0x001A), Subject: cleanSubject(r.str(0x0037)), From: first(r.str(0x0042), r.str(0x0C1A)),
-				To: r.str(0x0E04), Size: r.int(0x0E08), Unread: flags&1 == 0, Files: flags&0x10 != 0, Importance: importance,
+				To: r.str(0x0E04), Cc: r.str(0x0E03), Size: r.int(0x0E08), Unread: flags&1 == 0, Files: flags&0x10 != 0, Importance: importance,
 			}
 			if e.Date = r.time(0x0039); e.Date.IsZero() {
 				e.Date = r.time(0x0E06)
 			}
-			if f.offline && (r.stale(0x0042) || r.stale(0x0037) || r.stale(0x0E04)) {
+			if f.offline && (r.stale(0x0042) || r.stale(0x0037) || r.stale(0x0E04) || r.stale(0x0E03)) {
 				stale = append(stale, len(out))
 			}
 			out = append(out, e)
@@ -274,7 +274,7 @@ func (f *File) List(folder NID) ([]Row, error) {
 		}, func(error) {})
 		have = map[uint16]bool{}
 	}
-	if have[0x0037] && have[0x0E07] && have[0x001A] && (have[0x0E06] || have[0x0039]) {
+	if have[0x0037] && have[0x0E03] && have[0x0E07] && have[0x001A] && (have[0x0E06] || have[0x0039]) {
 		f.fillAll(out, len(stale), func(i int) int { return stale[i] })
 		return out, nil
 	}
@@ -307,7 +307,7 @@ func (f *File) fill(r *Row) {
 		return
 	}
 	r.Class, r.Subject = p.str(0x001A), cleanSubject(p.str(0x0037))
-	r.From, r.To = first(p.str(0x0042), p.str(0x0C1A)), p.str(0x0E04)
+	r.From, r.To, r.Cc = first(p.str(0x0042), p.str(0x0C1A)), p.str(0x0E04), p.str(0x0E03)
 	if r.Date = p.time(0x0039); r.Date.IsZero() {
 		r.Date = p.time(0x0E06)
 	}
@@ -333,6 +333,7 @@ type Recipient struct {
 	Name, Email string
 
 	row row
+	p   *props // instead of row, for a Stored message
 }
 
 // Message is an email as stored, before its body is made ready for display.
@@ -357,13 +358,15 @@ type Message struct {
 type Attachment struct {
 	Name, MIME, ContentID string
 	Size                  int64
-	Hidden                bool     // used inside the message, not listed by Outlook
-	Message               *Message // set when an email is attached instead of a file
-	Link                  string   // where the file is, when the message holds only a link to it
+	Hidden                bool      // used inside the message, not listed by Outlook
+	Message               *Message  // set when an email is attached instead of a file
+	Link                  string    // where the file is, when the message holds only a link to it
+	Modified              time.Time // when the file was last changed, if that was stored
 
-	p      *props
-	object bool // the data is in a child node of its own
-	data   node
+	p       *props
+	object  bool  // the data is in a child node of its own
+	missing error // why there is no data
+	data    node
 }
 
 // ErrLinked means the file was never stored in the message.
@@ -376,6 +379,8 @@ func (a *Attachment) Save(w io.Writer) error {
 		return fmt.Errorf("%w: attachment", ErrDamaged)
 	case a.Link != "":
 		return ErrLinked
+	case a.missing != nil:
+		return a.missing
 	case a.object:
 		return a.p.f.eachBlock(a.data.data, func(b []byte) error { _, err := w.Write(b); return err })
 	}
@@ -434,43 +439,8 @@ func (f *File) message(n node, left *budget) (*Message, error) {
 		return nil, err
 	}
 	m := &Message{p: p}
-	keep := func(what string, err error) {
-		if err != nil && !errors.Is(err, errMissing) {
-			m.Problems = append(m.Problems, fmt.Errorf("%s: %w", what, err))
-		}
-	}
-	text := func(what string, tag uint16) string {
-		s, err := p.text(tag)
-		keep(what, err)
-		return s
-	}
-	keep("message", p.damage)
-	m.Class = p.str(0x001A)
-	m.Subject = cleanSubject(text("subject", 0x0037))
-	m.SenderName = first(p.str(0x0C1A), p.str(0x0042))
-	m.SenderEmail = smtp(p.str(0x5D01), p.str(0x0C1F), p.str(0x5D02), p.str(0x0065))
-	m.Headers = p.str(0x007D)
-	m.MessageID = p.str(0x1035)
-	m.Sent, m.Received = p.time(0x0039), p.time(0x0E06)
-	m.Size, _ = p.int(0x0E08)
-	m.Flags, _ = p.int(0x0E07)
-	if v, ok := p.int(0x3FDE); ok {
-		m.HTMLCodepage = uint32(v)
-	}
-	m.Text = text("text body", 0x1000)
-	if v, ok := p.get(0x1013); ok {
-		b, err := p.value(v.ref())
-		keep("HTML body", err)
-		switch v.typ {
-		case typeString:
-			b, m.HTMLCodepage = []byte(utf16le(b)), 65001
-		case typeString8:
-			m.HTMLCodepage = p.page
-		}
-		m.HTML = b
-	}
-	m.RTF, err = p.bytes(0x1009)
-	keep("RTF body", err)
+	m.fill()
+	keep := m.keep
 
 	if left.bytes -= len(m.Text) + len(m.HTML) + len(m.RTF); left.bytes < 0 {
 		return nil, errTooMany
@@ -514,6 +484,51 @@ func (f *File) message(n node, left *budget) (*Message, error) {
 	return m, nil
 }
 
+// keep notes a part that could not be read.
+func (m *Message) keep(what string, err error) {
+	if err != nil && !errors.Is(err, errMissing) {
+		m.Problems = append(m.Problems, fmt.Errorf("%s: %w", what, err))
+	}
+}
+
+// fill reads everything about a message except its recipients and attachments.
+func (m *Message) fill() {
+	p := m.p
+	text := func(what string, tag uint16) string {
+		s, err := p.text(tag)
+		m.keep(what, err)
+		return s
+	}
+	m.keep("message", p.damage)
+	m.Class = p.str(0x001A)
+	m.Subject = cleanSubject(text("subject", 0x0037))
+	m.SenderName = first(p.str(0x0C1A), p.str(0x0042))
+	m.SenderEmail = smtp(p.str(0x5D01), p.str(0x0C1F), p.str(0x5D02), p.str(0x0065))
+	m.Headers = p.str(0x007D)
+	m.MessageID = p.str(0x1035)
+	m.Sent, m.Received = p.time(0x0039), p.time(0x0E06)
+	m.Size, _ = p.int(0x0E08)
+	m.Flags, _ = p.int(0x0E07)
+	if v, ok := p.int(0x3FDE); ok {
+		m.HTMLCodepage = uint32(v)
+	}
+	m.Text = text("text body", 0x1000)
+	if v, ok := p.get(0x1013); ok {
+		b, err := p.value(v.ref())
+		m.keep("HTML body", err)
+		switch v.typ {
+		case typeString:
+			b, m.HTMLCodepage = []byte(utf16le(b)), 65001
+		case typeString8:
+			m.HTMLCodepage = p.page
+		}
+		m.HTML = b
+	}
+	var err error
+	m.RTF, err = p.bytes(0x1009)
+	m.keep("RTF body", err)
+}
+
 func (f *File) attachment(n node, codepage uint32, left *budget) (*Attachment, error) {
 	p, err := f.props(n)
 	if err != nil {
@@ -522,10 +537,7 @@ func (f *File) attachment(n node, codepage uint32, left *budget) (*Attachment, e
 	if p.page == 0 {
 		p.page = codepage
 	}
-	a := &Attachment{p: p, MIME: p.str(0x370E), ContentID: strings.Trim(p.str(0x3712), "<>")}
-	a.Name = first(p.str(0x3707), p.str(0x3704), p.str(0x3001))
-	hidden, _ := p.int(0x7FFE)
-	a.Hidden = hidden != 0
+	a := newAttachment(p)
 	method, _ := p.int(0x3705)
 	v, stored := p.get(0x3701)
 	if method == 5 || v.typ == typeObject {
@@ -553,12 +565,30 @@ func (f *File) attachment(n node, codepage uint32, left *budget) (*Attachment, e
 		a.Size, _ = p.int(0x0E20)
 		return a, nil
 	}
-	if !stored && (method == 2 || method == 3 || method == 4 || method == 7) {
-		a.Link = first(p.str(0x370D), p.str(0x3708), p.str(f.tag(PropName{SetStrings, 0, "AttachmentProviderEndpointUrl"})), "an unknown place")
+	if !stored && a.linked(method) {
 		return a, nil
 	}
 	a.Size = p.size(0x3701)
 	return a, nil
+}
+
+func newAttachment(p *props) *Attachment {
+	a := &Attachment{p: p, MIME: p.str(0x370E), ContentID: strings.Trim(p.str(0x3712), "<>")}
+	a.Name = first(p.str(0x3707), p.str(0x3704), p.str(0x3001))
+	a.Modified = p.time(0x3008)
+	hidden, _ := p.int(0x7FFE)
+	a.Hidden = hidden != 0
+	return a
+}
+
+// linked finds out where a file is that was never stored in the message.
+func (a *Attachment) linked(method int64) bool {
+	if method != 2 && method != 3 && method != 4 && method != 7 {
+		return false
+	}
+	p := a.p
+	a.Link = first(p.str(0x370D), p.str(0x3708), p.str(p.f.tag(PropName{SetStrings, 0, "AttachmentProviderEndpointUrl"})), "an unknown place")
+	return true
 }
 
 // cleanSubject removes the marker Outlook stores in front of a subject to record its "RE:" length.

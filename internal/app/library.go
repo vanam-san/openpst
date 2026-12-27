@@ -3,6 +3,7 @@ package app
 import (
 	"errors"
 	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -25,7 +26,8 @@ type library struct {
 
 	mu     sync.Mutex
 	files  map[int64]*openFile
-	emails []*openEmail // most recent last
+	emails []*openEmail    // most recent last
+	opened map[string]bool // every file opened without adding it, so that no save can replace it
 }
 
 type openFile struct {
@@ -176,6 +178,21 @@ func (l *library) keep(e *openEmail) {
 	}
 }
 
+func (l *library) remember(path string) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	if l.opened == nil {
+		l.opened = map[string]bool{}
+	}
+	l.opened[path] = true
+}
+
+func (l *library) openedFiles() []string {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	return slices.Collect(maps.Keys(l.opened))
+}
+
 // refresh forgets an email if its file has changed since, so that opening it shows what the file
 // holds now.
 func (l *library) refresh(key string) {
@@ -255,6 +272,7 @@ func (l *library) get(key string) (e *openEmail, done func(), err error) {
 		if err != nil {
 			return nil, nil, plain(err)
 		}
+		l.remember(path)
 		e.m, e.props = smime.Open(m, true), m.Properties
 		l.keep(e)
 		return e, func() {}, nil

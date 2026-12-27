@@ -44,6 +44,7 @@ type Email struct {
 	Properties  []mail.Property `json:"properties"`
 	Attachments []Attachment    `json:"attachments"`
 	Problems    []string        `json:"problems"`
+	Notices     []string        `json:"notices"` // what may be misleading about the sender
 	Path        string          `json:"path"`
 	File        string          `json:"file"`
 	Folder      string          `json:"folder"`
@@ -95,7 +96,7 @@ func (s *Service) view(key string) (Email, error) {
 	out := Email{
 		Key: e.key, Subject: e.m.Subject, From: e.m.From, To: list(e.m.To), Cc: list(e.m.Cc), Bcc: list(e.m.Bcc),
 		HTML: body.HTML, Blocked: body.Blocked, Headers: e.m.Headers, Properties: append(general(e), e.props...), Attachments: attachments(e.m),
-		Problems: list(e.m.Problems), Path: e.path, File: e.name, Folder: e.folder, Kind: e.m.Kind, Outer: e.outer, Attached: e.attached,
+		Problems: list(e.m.Problems), Notices: list(e.m.Notices), Path: e.path, File: e.name, Folder: e.folder, Kind: e.m.Kind, Outer: e.outer, Attached: e.attached,
 		Unread: e.m.Unread, Details: list(e.m.Details), People: list(e.m.People), Security: e.m.Security,
 	}
 	if body.Failed {
@@ -134,11 +135,21 @@ func attachments(m *mail.Message) []Attachment {
 	return out
 }
 
+// isEmail reports whether an attached file is an email or holds one. Outlook puts a whole email in
+// winmail.dat when it sends one to other apps.
+func isEmail(a *mail.Attachment) bool {
+	switch strings.ToLower(a.MIME) {
+	case "message/rfc822", "application/vnd.ms-outlook", "application/ms-tnef", "application/vnd.ms-tnef":
+		return true
+	}
+	return strings.EqualFold(a.Name, "winmail.dat")
+}
+
 func previewKind(a *mail.Attachment) string {
 	if a.Link != "" {
 		return ""
 	}
-	if a.Message != nil {
+	if a.Message != nil || isEmail(a) {
 		return "email"
 	}
 	switch ext := strings.ToLower(filepath.Ext(a.Name)); ext {
@@ -346,11 +357,15 @@ func (s *Service) SaveAttachment(key string, i int) (Saved, error) {
 	if err != nil || path == "" {
 		return Saved{}, err
 	}
+	if err := s.writable(path); err != nil {
+		return Saved{}, err
+	}
 	out := Saved{Path: path, Count: 1}
 	if err := disk.Replace(path, writeAttachment(a, &out.Problem)); err != nil {
 		return Saved{}, fmt.Errorf("%s could not be saved: %w", a.Name, err)
 	}
 	disk.MarkDownloaded(path)
+	disk.Date(path, a.Modified)
 	return out, nil
 }
 
@@ -405,6 +420,7 @@ func (s *Service) SaveAll(key string, hidden bool) (Saved, error) {
 			problem = fmt.Sprintf("%s could not be saved: %v", a.Name, err)
 		} else {
 			disk.MarkDownloaded(path)
+			disk.Date(path, a.Modified)
 			out.Count++
 		}
 		if problem != "" {
@@ -415,7 +431,7 @@ func (s *Service) SaveAll(key string, hidden bool) (Saved, error) {
 	return out, nil
 }
 
-// ExportEmail saves one email as "pdf", "html", "eml", "msg" or "original".
+// ExportEmail saves one email as "eml", "msg", "html", "pdf", "txt" or "original".
 func (s *Service) ExportEmail(key, format string) (Saved, error) {
 	e, done, err := s.library.get(key)
 	if err != nil {
@@ -425,7 +441,7 @@ func (s *Service) ExportEmail(key, format string) (Saved, error) {
 	ext := "." + format
 	switch format {
 	case "pdf":
-	case export.HTML, export.EML, export.MSG, export.Original:
+	case export.HTML, export.EML, export.MSG, export.Text, export.Original:
 		ext = export.Ending(e.m, format)
 	default:
 		return Saved{}, errors.New("This format does not exist.")
@@ -434,12 +450,18 @@ func (s *Service) ExportEmail(key, format string) (Saved, error) {
 	if name == "" {
 		name = "Email"
 	}
-	path, err := s.desktop.PickSave("Export email", name+ext)
+	path, err := s.desktop.PickSave("Save email as", name+ext)
 	if err != nil || path == "" {
 		return Saved{}, err
 	}
 	if !strings.EqualFold(filepath.Ext(path), ext) {
 		path += ext
+		if _, err := os.Lstat(path); err == nil {
+			return Saved{}, errTaken // Windows only asked about the name without the ending
+		}
+	}
+	if err := s.writable(path); err != nil {
+		return Saved{}, err
 	}
 	out := Saved{Path: path, Count: 1}
 	if format == "pdf" {
@@ -448,7 +470,7 @@ func (s *Service) ExportEmail(key, format string) (Saved, error) {
 			err = printPDF(page, path)
 		}
 		if err != nil {
-			return Saved{}, fmt.Errorf("The email could not be exported: %w", err)
+			return Saved{}, fmt.Errorf("The email could not be saved: %w", err)
 		}
 		return out, nil
 	}
@@ -464,7 +486,7 @@ func (s *Service) ExportEmail(key, format string) (Saved, error) {
 		return err
 	})
 	if err != nil {
-		return Saved{}, fmt.Errorf("The email could not be exported: %w", err)
+		return Saved{}, fmt.Errorf("The email could not be saved: %w", err)
 	}
 	if format == export.Original {
 		disk.MarkDownloaded(path)
@@ -503,6 +525,9 @@ func (s *Service) SaveTable(name string, rows []mail.Property) (Saved, error) {
 	}
 	path, err := s.desktop.PickSave("Export properties", name+".csv")
 	if err != nil || path == "" {
+		return Saved{}, err
+	}
+	if err := s.writable(path); err != nil {
 		return Saved{}, err
 	}
 	err = disk.Replace(path, func(f *os.File) error {

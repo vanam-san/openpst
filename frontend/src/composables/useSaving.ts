@@ -42,7 +42,7 @@ export function useSaving() {
     async exportAs(email: Email, format: string) {
       report(
         await attempt(() => api.ExportEmail(email.key, format)),
-        'Exported the email',
+        'Saved the email',
       )
     },
     async exportProperties(email: Email) {

@@ -277,8 +277,13 @@ func safeLink(href string) string {
 var (
 	cssComment = regexp.MustCompile(`(?s)/\*.*?\*/`)
 	cssImport  = regexp.MustCompile(`(?i)@(import|font-face|namespace|charset)[^;{}]*(;|\{[^}]*\}?)?`)
-	cssURL     = regexp.MustCompile(`(?i)(url|image-set|image|src|expression)\s*\([^)]*\)?`)
-	cssOther   = regexp.MustCompile(`(?i)(behavior|-moz-binding|position)\s*:[^;}]*`)
+)
+
+// Words that are taken out of style sheets. The first ones can load a file, the others can run code
+// or cover the app.
+var (
+	cssLoads = []string{"url", "image-set", "image", "src", "expression"}
+	cssRules = []string{"behavior", "-moz-binding", "position"}
 )
 
 // css removes everything from a style sheet that could load a file or cover the app.
@@ -290,15 +295,57 @@ func (s *sanitizer) css(v string) string {
 	// changes. Real style sheets need one or two rounds; one made to need many is left out.
 	for range 6 {
 		before := v
-		for _, re := range []*regexp.Regexp{cssImport, cssURL} {
-			v = re.ReplaceAllStringFunc(v, func(string) string { s.blocked++; return "" })
-		}
-		if v = cssOther.ReplaceAllString(v, ""); v == before {
+		v = cssImport.ReplaceAllStringFunc(v, func(string) string { s.blocked++; return "" })
+		var n int
+		v, n = cutWords(v, cssLoads, '(', ")", true)
+		s.blocked += n
+		if v, _ = cutWords(v, cssRules, ':', ";}", false); v == before {
 			return v
 		}
 	}
 	s.blocked++
 	return ""
+}
+
+// cutWords removes each of the words that is followed by mark, up to one of the stop characters. With
+// whole, the stop character goes too. It looks at each mark instead of at each letter, so that a very
+// large style sheet can't keep the reader busy.
+func cutWords(v string, words []string, mark byte, stop string, whole bool) (string, int) {
+	var out strings.Builder
+	kept, count := 0, 0 // v up to kept is already in out or removed
+	for at := 0; ; {
+		i := strings.IndexByte(v[at:], mark)
+		if i < 0 {
+			break
+		}
+		i += at
+		at = i + 1
+		before := strings.TrimRight(v[kept:i], " \t\r\n\f")
+		for _, w := range words {
+			start := len(before) - len(w)
+			if start < 0 || !strings.EqualFold(before[start:], w) {
+				continue
+			}
+			out.WriteString(before[:start])
+			end := strings.IndexAny(v[at:], stop)
+			switch {
+			case end < 0:
+				at = len(v)
+			case whole:
+				at += end + 1
+			default:
+				at += end
+			}
+			kept = at
+			count++
+			break
+		}
+	}
+	if count == 0 {
+		return v, 0
+	}
+	out.WriteString(v[kept:])
+	return out.String(), count
 }
 
 // HTMLToText returns the readable text of an HTML body.

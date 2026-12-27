@@ -4,8 +4,6 @@
 /frontend/dist/
 /frontend/bindings/
 /frontend/coverage/
-/testdata/files/large.pst
-/testdata/files/max.*
 /testdata/generator/bin/
 /testdata/generator/obj/
 *.tsbuildinfo
@@ -15,3 +13,19 @@
 .idea/
 .vscode/
 Thumbs.db
+
+# Test data. Files that Git already tracks stay tracked.
+/testdata/files/
+/testdata/samples/*.pst
+/testdata/smime/*.eml
+/testdata/smime/*.pfx
+
+# Mailboxes, emails, certificates and search indexes, which can be private
+*.pst
+*.ost
+*.pab
+*.msg
+*.eml
+*.pfx
+*.p12
+openpst-index.db*

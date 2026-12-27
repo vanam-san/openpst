@@ -43,7 +43,7 @@ func count(t *testing.T, dir string) map[string]int {
 
 func TestWholeFile(t *testing.T) {
 	f := open(t, "../../testdata/files/small.pst")
-	for _, format := range []string{HTML, EML, MSG, Original} {
+	for _, format := range []string{HTML, EML, MSG, Text, Original} {
 		dir := t.TempDir()
 		o := Default()
 		o.Format = format

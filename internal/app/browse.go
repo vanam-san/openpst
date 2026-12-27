@@ -60,6 +60,7 @@ type Row struct {
 	Subject    string `json:"subject"`
 	From       string `json:"from"`
 	To         string `json:"to"`
+	Cc         string `json:"cc"`
 	Date       int64  `json:"date"` // Unix seconds, 0 when unknown
 	Size       int64  `json:"size"`
 	Unread     bool   `json:"unread"`
@@ -69,7 +70,7 @@ type Row struct {
 
 // Listing says how to show a folder.
 type Listing struct {
-	Sort   string `json:"sort"` // "date", "subject", "from", "to" or "size"
+	Sort   string `json:"sort"` // "date", "subject", "from", "to", "cc" or "size"
 	Up     bool   `json:"up"`   // smallest or oldest first
 	Filter string `json:"filter"`
 }
@@ -105,7 +106,7 @@ func (s *Service) Items(source int64, folder uint32, how Listing, from, count in
 	from = min(max(0, from), len(f.shown))
 	for _, i := range f.shown[from:min(len(f.shown), from+min(max(0, count), 1000))] {
 		r := f.rows[i]
-		row := Row{ID: uint32(r.ID), Kind: mail.Kind(r.Class), Subject: r.Subject, From: r.From, To: r.To, Size: r.Size, Unread: r.Unread, Files: r.Files, Importance: r.Importance}
+		row := Row{ID: uint32(r.ID), Kind: mail.Kind(r.Class), Subject: r.Subject, From: r.From, To: r.To, Cc: r.Cc, Size: r.Size, Unread: r.Unread, Files: r.Files, Importance: r.Importance}
 		if !r.Date.IsZero() {
 			row.Date = r.Date.Unix()
 		}
@@ -121,7 +122,7 @@ func arrange(rows []pst.Row, how Listing) []int32 {
 next:
 	for i, r := range rows {
 		if len(words) > 0 {
-			text := strings.ToLower(r.Subject + "\n" + r.From + "\n" + r.To)
+			text := strings.ToLower(r.Subject + "\n" + r.From + "\n" + r.To + "\n" + r.Cc)
 			for _, w := range words {
 				if !strings.Contains(text, w) {
 					continue next
@@ -145,6 +146,8 @@ next:
 		by = text(func(r *pst.Row) string { return r.From })
 	case "to":
 		by = text(func(r *pst.Row) string { return r.To })
+	case "cc":
+		by = text(func(r *pst.Row) string { return r.Cc })
 	case "size":
 		by = func(a, b *pst.Row) int { return cmp.Compare(a.Size, b.Size) }
 	default:

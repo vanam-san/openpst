@@ -8,15 +8,19 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
 	"testing"
 	"time"
 
+	"github.com/nlink-jp/mailparse/msgtest"
+
 	"github.com/vanam-san/openpst/internal/export"
 	"github.com/vanam-san/openpst/internal/index"
 	"github.com/vanam-san/openpst/internal/mail"
+	"github.com/vanam-san/openpst/internal/pst"
 )
 
 const files = "../../testdata/files/"
@@ -511,5 +515,77 @@ func TestPrintPageIsSafe(t *testing.T) {
 		if strings.Contains(page, bad) {
 			t.Errorf("the page holds %q", bad)
 		}
+	}
+}
+
+// TestWinmail opens the email that Outlook put into winmail.dat, and saves the file as it was.
+func TestWinmail(t *testing.T) {
+	data := msgtest.TNEF(msgtest.TNEFAttr(msgtest.LevelMessage, msgtest.AttSubject, []byte("Harbour plan\x00")),
+		msgtest.TNEFAttr(msgtest.LevelMessage, msgtest.AttBody, []byte("The plan is attached.\x00")))
+	changed := time.Date(2021, 2, 3, 4, 5, 6, 0, time.UTC)
+	path := filepath.Join(t.TempDir(), "a.msg")
+	os.WriteFile(path, msgtest.Message([]msgtest.Prop{msgtest.P(0x001A, "IPM.Note"), msgtest.P(0x0037, "Outside")},
+		msgtest.Attachment(0, []msgtest.Prop{msgtest.P(0x3705, 1), msgtest.P(0x3707, "winmail.dat"), msgtest.P(0x3701, data), msgtest.P(0x3008, changed)}),
+		msgtest.Attachment(1, []msgtest.Prop{msgtest.P(0x3705, 1), msgtest.P(0x3707, "WINMAIL.DAT"), msgtest.P(0x3701, []byte("not one"))})), 0o600)
+	k := start(t, t.TempDir())
+	e, err := k.s.OpenFile(path)
+	if err != nil || len(e.Attachments) != 2 || e.Attachments[0].Preview != "email" {
+		t.Fatalf("%+v %v", e, err)
+	}
+	if in, err := k.s.OpenAttached(e.Key, 0); err != nil || in.Subject != "Harbour plan" || !strings.Contains(in.Text, "The plan") || in.Outer != "Outside" {
+		t.Errorf("%+v %v", in, err)
+	}
+	if _, err := k.s.OpenAttached(e.Key, 1); err == nil {
+		t.Error("opened something that is not an email")
+	}
+	k.d.save = filepath.Join(t.TempDir(), "winmail.dat")
+	if _, err := k.s.SaveAttachment(e.Key, 0); err != nil {
+		t.Fatal(err)
+	}
+	k.d.folder = t.TempDir()
+	if _, err := k.s.SaveAll(e.Key, false); err != nil {
+		t.Fatal(err)
+	}
+	for _, p := range []string{k.d.save, filepath.Join(k.d.folder, "winmail.dat")} {
+		b, _ := os.ReadFile(p)
+		if info, err := os.Stat(p); err != nil || !bytes.Equal(b, data) || !info.ModTime().Equal(changed) {
+			t.Errorf("%s: %d bytes, %v", p, len(b), err)
+		}
+	}
+	k.d.save = filepath.Join(t.TempDir(), "x")
+	if saved, err := k.s.ExportEmail(e.Key, "txt"); err != nil || filepath.Ext(saved.Path) != ".txt" {
+		t.Error(saved, err)
+	}
+}
+
+// TestCc uses a file made by Outlook. The made-up ones leave out the text that lists show as Cc.
+func TestCc(t *testing.T) {
+	k := start(t, t.TempDir())
+	k.index("../../testdata/samples/ansi.pst")
+	tree, _ := k.s.Tree(1)
+	found := false
+	for _, f := range tree {
+		list, err := k.s.Items(1, f.ID, Listing{}, 0, 10)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, r := range list.Rows {
+			if e, err := k.s.OpenItem(1, r.ID); err != nil || r.Cc == "" || len(e.Cc) == 0 {
+				t.Errorf("the list shows Cc %q, the email %+v: %v", r.Cc, e.Cc, err)
+			} else if some, _ := k.s.Items(1, f.ID, Listing{Filter: r.Cc}, 0, 10); some.Total != 1 {
+				t.Error("the filter does not look at Cc")
+			}
+			found = true
+		}
+	}
+	if !found {
+		t.Error("no items")
+	}
+	rows := []pst.Row{{ID: 1, Cc: "bo"}, {ID: 2}, {ID: 3, Cc: "Ada"}}
+	if got := arrange(rows, Listing{Sort: "cc", Up: true}); !slices.Equal(got, []int32{1, 2, 0}) {
+		t.Error(got)
+	}
+	if got := arrange(rows, Listing{Filter: "ada"}); !slices.Equal(got, []int32{2}) {
+		t.Error(got)
 	}
 }

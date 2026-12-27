@@ -26,6 +26,7 @@ import FolderTree from '@/components/app/FolderTree.vue'
 import KindIcon from '@/components/app/KindIcon.vue'
 import LongList from '@/components/app/LongList.vue'
 import PropertyPanel from '@/components/app/PropertyPanel.vue'
+import RowMenu from '@/components/app/RowMenu.vue'
 import ScreenNav from '@/components/app/ScreenNav.vue'
 import ThemeButton from '@/components/app/ThemeButton.vue'
 import { Button } from '@/components/ui/button'
@@ -74,11 +75,12 @@ const columns = [
   { id: 'subject', text: 'Subject' },
   { id: 'from', text: 'From' },
   { id: 'to', text: 'To' },
+  { id: 'cc', text: 'Cc' },
   { id: 'date', text: 'Date' },
   { id: 'size', text: 'Size' },
 ]
 const grid =
-  'grid grid-cols-[34px_minmax(0,3fr)_minmax(0,2fr)_minmax(0,2fr)_142px_62px] items-center gap-x-3'
+  'grid grid-cols-[34px_minmax(0,3fr)_minmax(0,2fr)_minmax(0,2fr)_142px_62px] items-center gap-x-3 @4xl:grid-cols-[34px_minmax(0,3fr)_minmax(0,2fr)_minmax(0,2fr)_minmax(0,1fr)_142px_62px]'
 const item =
   'cursor-pointer rounded px-3 py-2 text-sm outline-none data-[highlighted]:bg-accent'
 const handle =
@@ -202,7 +204,7 @@ const handle =
           :auto-save-id="classic ? 'openpst-classic' : 'openpst-default'"
         >
           <SplitterPanel :default-size="classic ? 38 : 40" :min-size="20">
-            <section class="flex h-full flex-col" aria-label="Items">
+            <section class="@container flex h-full flex-col" aria-label="Items">
               <div
                 class="flex shrink-0 items-center gap-x-3 border-b border-border px-4"
                 :class="classic ? 'flex-wrap gap-y-1 py-2' : 'h-12'"
@@ -258,7 +260,8 @@ const handle =
                   v-for="c in columns"
                   :key="c.id"
                   type="button"
-                  class="flex h-8 min-w-0 items-center gap-1 text-left font-medium hover:text-foreground"
+                  class="h-8 min-w-0 items-center gap-1 text-left font-medium hover:text-foreground"
+                  :class="c.id === 'cc' ? 'hidden @4xl:flex' : 'flex'"
                   :aria-label="`Sort by ${c.text.toLowerCase()}`"
                   :aria-pressed="how.sort === c.id"
                   @click="b.sort(c.id)"
@@ -272,90 +275,96 @@ const handle =
                 </button>
               </div>
               <div class="min-h-0 flex-1">
-                <LongList
+                <RowMenu
                   v-if="total"
-                  v-slot="{ position }"
-                  :total="total"
-                  :selected="selected"
-                  :row-height="classic ? 60 : 32"
-                  :label="count(total, 'item')"
-                  :version="b.version.value"
-                  @open="b.open"
-                  @need="b.load"
-                >
-                  <template
-                    v-for="r in [b.row(position)]"
-                    :key="r?.id ?? 'empty'"
+                  :email="b.emailLoading.value ? null : email"
+                  ><LongList
+                    v-slot="{ position }"
+                    :total="total"
+                    :selected="selected"
+                    :row-height="classic ? 60 : 32"
+                    :label="count(total, 'item')"
+                    :version="b.version.value"
+                    @open="b.open"
+                    @need="b.load"
                   >
-                    <div
-                      v-if="!r"
-                      class="mt-2.5 h-3 w-3/5 rounded bg-track"
-                      aria-label="Loading"
-                    />
-                    <div
-                      v-else-if="classic"
-                      class="pt-2"
-                      :class="r.unread && 'font-semibold'"
+                    <template
+                      v-for="r in [b.row(position)]"
+                      :key="r?.id ?? 'empty'"
                     >
-                      <div class="flex items-center gap-2">
-                        <KindIcon :kind="r.kind" />
-                        <span class="min-w-0 flex-1 truncate">{{
-                          r.from || r.to || 'Unknown sender'
+                      <div
+                        v-if="!r"
+                        class="mt-2.5 h-3 w-3/5 rounded bg-track"
+                        aria-label="Loading"
+                      />
+                      <div
+                        v-else-if="classic"
+                        class="pt-2"
+                        :class="r.unread && 'font-semibold'"
+                      >
+                        <div class="flex items-center gap-2">
+                          <KindIcon :kind="r.kind" />
+                          <span class="min-w-0 flex-1 truncate">{{
+                            r.from || r.to || 'Unknown sender'
+                          }}</span>
+                          <span
+                            v-if="r.importance === 2"
+                            class="font-bold text-destructive"
+                            aria-label="High importance"
+                            >!</span
+                          >
+                          <Paperclip
+                            v-if="r.files"
+                            class="size-3.5 text-muted-foreground"
+                            aria-label="Has attachments"
+                          />
+                          <span class="font-normal text-muted-foreground">{{
+                            date(r.date)
+                          }}</span>
+                        </div>
+                        <div class="truncate">
+                          <span v-if="r.unread" class="sr-only">Unread: </span
+                          >{{ r.subject || 'No subject' }}
+                        </div>
+                      </div>
+                      <div
+                        v-else
+                        class="h-full"
+                        :class="[grid, r.unread && 'font-semibold']"
+                      >
+                        <span class="flex items-center gap-1">
+                          <KindIcon :kind="r.kind" />
+                          <Paperclip
+                            v-if="r.files"
+                            class="size-3.5 text-muted-foreground"
+                            aria-label="Has attachments"
+                          />
+                        </span>
+                        <span class="truncate"
+                          ><span v-if="r.unread" class="sr-only">Unread: </span
+                          ><span
+                            v-if="r.importance === 2"
+                            class="mr-1 font-bold text-destructive"
+                            aria-label="High importance"
+                            >!</span
+                          >{{ r.subject || 'No subject' }}</span
+                        >
+                        <span class="truncate">{{ r.from }}</span>
+                        <span class="truncate">{{ r.to }}</span>
+                        <span class="hidden truncate @4xl:block">{{
+                          r.cc
+                        }}</span>
+                        <span class="truncate font-normal">{{
+                          dateTime(r.date)
                         }}</span>
                         <span
-                          v-if="r.importance === 2"
-                          class="font-bold text-destructive"
-                          aria-label="High importance"
-                          >!</span
+                          class="truncate font-normal text-muted-foreground"
+                          >{{ r.size ? size(r.size) : '' }}</span
                         >
-                        <Paperclip
-                          v-if="r.files"
-                          class="size-3.5 text-muted-foreground"
-                          aria-label="Has attachments"
-                        />
-                        <span class="font-normal text-muted-foreground">{{
-                          date(r.date)
-                        }}</span>
                       </div>
-                      <div class="truncate">
-                        <span v-if="r.unread" class="sr-only">Unread: </span
-                        >{{ r.subject || 'No subject' }}
-                      </div>
-                    </div>
-                    <div
-                      v-else
-                      class="h-full"
-                      :class="[grid, r.unread && 'font-semibold']"
-                    >
-                      <span class="flex items-center gap-1">
-                        <KindIcon :kind="r.kind" />
-                        <Paperclip
-                          v-if="r.files"
-                          class="size-3.5 text-muted-foreground"
-                          aria-label="Has attachments"
-                        />
-                      </span>
-                      <span class="truncate"
-                        ><span v-if="r.unread" class="sr-only">Unread: </span
-                        ><span
-                          v-if="r.importance === 2"
-                          class="mr-1 font-bold text-destructive"
-                          aria-label="High importance"
-                          >!</span
-                        >{{ r.subject || 'No subject' }}</span
-                      >
-                      <span class="truncate">{{ r.from }}</span>
-                      <span class="truncate">{{ r.to }}</span>
-                      <span class="truncate font-normal">{{
-                        dateTime(r.date)
-                      }}</span>
-                      <span
-                        class="truncate font-normal text-muted-foreground"
-                        >{{ r.size ? size(r.size) : '' }}</span
-                      >
-                    </div>
-                  </template>
-                </LongList>
+                    </template>
+                  </LongList></RowMenu
+                >
                 <p
                   v-else-if="b.problem.value"
                   class="px-6 py-8 text-center text-sm select-text"

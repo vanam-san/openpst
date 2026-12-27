@@ -1,5 +1,5 @@
 ; Installs OpenPST for the current user, without administrator rights.
-; makensis -DVERSION=1.0.0 installer.nsi
+; makensis -DVERSION=1.1.0 installer.nsi
 Unicode true
 !include "MUI2.nsh"
 !include "FileFunc.nsh"
@@ -13,7 +13,7 @@ Unicode true
 !define PROGID "OpenPST.Email"
 
 Name "${NAME}"
-OutFile "..\..\bin\OpenPST-${VERSION}-setup.exe"
+OutFile "..\..\bin\OpenPST_${VERSION}_x64-setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\${NAME}"
 InstallDirRegKey HKCU "${UNINSTALL}" "InstallLocation"
 RequestExecutionLevel user

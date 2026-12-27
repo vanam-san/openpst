@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 )
 
 // Replace writes a file under a temporary name first, so a failure never leaves half a file.
@@ -79,4 +80,12 @@ var programs = " .exe .com .scr .pif .bat .cmd .js .jse .vbs .vbe .vb .ws .wsf .
 func Program(name string) bool {
 	ext := strings.ToLower(filepath.Ext(strings.TrimRight(name, ". ")))
 	return ext != "" && strings.Contains(programs, " "+ext+" ")
+}
+
+// Date sets when a saved file was last changed. Files without a stored date keep the current one.
+// It comes after MarkDownloaded, which also changes the date.
+func Date(path string, t time.Time) {
+	if !t.IsZero() {
+		_ = os.Chtimes(path, t, t)
+	}
 }

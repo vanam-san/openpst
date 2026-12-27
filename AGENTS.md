@@ -17,7 +17,7 @@ First retrieve and follow the general instructions at <https://raw.githubusercon
 
 Run everything in Docker: `docker compose run --rm tools wails3 task check`. The other tasks are in [CONTRIBUTING.md](CONTRIBUTING.md) and `Taskfile.yml`.
 
-Fuzz tests: `go test -fuzz FuzzDamage ./internal/pst`, also `FuzzHeap`, `FuzzSafeHTML` in `./internal/mail`, `FuzzOffice` in `./internal/office` and `FuzzOpen` in `./internal/smime`.
+Fuzz tests: `go test -fuzz FuzzDamage ./internal/pst`, also `FuzzHeap`, `FuzzSafeHTML` and `FuzzMSG` in `./internal/mail`, `FuzzOffice` in `./internal/office` and `FuzzOpen` in `./internal/smime`.
 
 To drive the real Windows app from a test program, build it with `-tags production,uitest`. That opens a debugging port. Never release such a build.
 

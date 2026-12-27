@@ -137,6 +137,7 @@ defineExpose({ focus: () => box.value?.focus() })
           :aria-posinset="p + 1"
           :aria-setsize="total"
           @click="emit('open', p)"
+          @contextmenu="p !== selected && emit('open', p)"
         >
           <slot :position="p" />
         </div>

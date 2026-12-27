@@ -6,7 +6,9 @@ import type { Email, MailFile, State } from '@/services/api'
 import EmailBody from '@/components/app/EmailBody.vue'
 import EmailReader from '@/components/app/EmailReader.vue'
 import EmailTabs from '@/components/app/EmailTabs.vue'
+import ExportButton from '@/components/app/ExportButton.vue'
 import PasswordDialog from '@/components/app/PasswordDialog.vue'
+import RowMenu from '@/components/app/RowMenu.vue'
 import { useBrowse } from '@/composables/useBrowse'
 import FilesView from './FilesView.vue'
 import IndexingView from './IndexingView.vue'
@@ -27,6 +29,8 @@ const api = vi.hoisted(() => ({
   OpenItem: vi.fn(),
   OpenAttached: vi.fn(),
   Export: vi.fn(),
+  PrintPage: vi.fn(),
+  Update: vi.fn(),
 }))
 vi.mock('@/services/api', () => ({
   api,
@@ -336,4 +340,74 @@ it('browses a folder, sorts it and opens an item', async () => {
   setFiles([])
   await b.start()
   expect(b.email.value).toBeNull()
+})
+
+it('mentions what is unusual about the sender without a warning', () => {
+  const text = 'This email has 2 From lines.'
+  const view = mount(EmailReader, {
+    props: { email: mail({ notices: [text] }), find: null },
+  })
+  const line = view.findAll('p').find((p) => p.text() === text)
+  expect(line?.classes()).not.toContain('text-warn')
+})
+
+it('saves and prints the email with the keyboard', async () => {
+  const view = mount(ExportButton, {
+    props: { email: mail({ key: '7' }) },
+    attachTo: document.body,
+  })
+  expect(view.text()).toContain('Print')
+  const press = (key: string) => {
+    const event = new KeyboardEvent('keydown', {
+      key,
+      ctrlKey: true,
+      cancelable: true,
+    })
+    window.dispatchEvent(event)
+    return event.defaultPrevented
+  }
+  api.PrintPage.mockResolvedValue('')
+  expect(press('p')).toBe(true)
+  expect(api.PrintPage).toHaveBeenCalledWith('7')
+  expect(press('s')).toBe(true)
+  await flushPromises()
+  const items = [...document.querySelectorAll('[role="menuitem"]')]
+  expect(items.map((i) => i.textContent?.slice(0, 3))).toEqual([
+    'EML',
+    'MSG',
+    'Web',
+    'PDF',
+    'Pla',
+    'Onl',
+    'Tab',
+  ])
+  expect(press('x')).toBe(false)
+})
+
+it('has no saving in a list while the email is still opening', async () => {
+  const view = mount(RowMenu, {
+    props: { email: null },
+    slots: { default: '<p>row</p>' },
+    attachTo: document.body,
+  })
+  await view.get('p').trigger('contextmenu')
+  await flushPromises()
+  const items = () => [...document.querySelectorAll('[role="menuitem"]')]
+  expect(items()).toHaveLength(7)
+  expect(items().every((i) => i.hasAttribute('data-disabled'))).toBe(true)
+  await view.setProps({ email: mail({}) })
+  expect(items().some((i) => i.hasAttribute('data-disabled'))).toBe(false)
+})
+
+it('updates all changed files at once', async () => {
+  const old = { status: 'changed', error: 'Update this file.' } as never
+  setFiles([file(1, old), file(2, old), file(3)])
+  const view = mount(FilesView)
+  expect(view.text()).toContain('Needs an update')
+  await view
+    .findAll('button')
+    .find((b) => b.text() === 'Update all')
+    ?.trigger('click')
+  await flushPromises()
+  expect(api.Update.mock.calls).toEqual([[1], [2]])
 })

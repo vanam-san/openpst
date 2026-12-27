@@ -55,6 +55,14 @@ function follow(event: Event) {
   link.value = href
 }
 useEventListener(inner, ['click', 'keydown'], follow)
+// The frame keeps its keys to itself. The shortcuts of the app must work there too.
+useEventListener(inner, 'keydown', (event: KeyboardEvent) => {
+  if (!event.ctrlKey || !/^[spf]$/i.test(event.key)) return
+  const { key, ctrlKey, altKey, shiftKey, repeat } = event
+  const same = { key, ctrlKey, altKey, shiftKey, repeat, cancelable: true }
+  if (!window.dispatchEvent(new KeyboardEvent('keydown', same)))
+    event.preventDefault()
+})
 
 const lines = computed(() => links(props.email.text))
 watch(

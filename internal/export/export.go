@@ -32,6 +32,7 @@ const (
 	HTML     = "html"     // one web page that needs no other files
 	EML      = "eml"      // the internet standard, for other mail apps
 	MSG      = "msg"      // for Outlook
+	Text     = "txt"      // plain text, with the sender, recipients and date
 	Original = "original" // the message text exactly as it was stored: HTML, RTF or plain text
 )
 
@@ -65,7 +66,7 @@ func (o Options) Valid() Options {
 	if o.What != Attachments && o.What != Properties {
 		o.What = Emails
 	}
-	if o.Format != EML && o.Format != MSG && o.Format != Original {
+	if o.Format != EML && o.Format != MSG && o.Format != Text && o.Format != Original {
 		o.Format = HTML
 	}
 	if strings.TrimSpace(o.Name) == "" {
@@ -304,9 +305,7 @@ func finish(path string, m *mail.Message, format string) {
 	if format != HTML {
 		disk.MarkDownloaded(path)
 	}
-	if !m.Date.IsZero() {
-		_ = os.Chtimes(path, m.Date, m.Date)
-	}
+	disk.Date(path, m.Date)
 }
 
 func (x *exporter) wanted(m *mail.Message) (n int) {
@@ -335,6 +334,7 @@ func (x *exporter) files(m *mail.Message, dir string) {
 		if err == nil {
 			x.out.Saved++
 			disk.MarkDownloaded(path)
+			disk.Date(path, a.Modified)
 		}
 	}
 }
@@ -377,6 +377,8 @@ func Write(w io.Writer, m *mail.Message, o Options) error {
 		return m.WriteEML(w)
 	case MSG:
 		return m.WriteMSG(w)
+	case Text:
+		return m.WriteText(w)
 	case Original:
 		b := m.RichText()
 		if b == nil {

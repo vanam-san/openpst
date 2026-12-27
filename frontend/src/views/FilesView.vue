@@ -50,6 +50,16 @@ async function resetIndex() {
   await refresh()
 }
 
+const changed = computed(() =>
+  files.value.filter((f) => f.status === 'changed'),
+)
+async function updateAll() {
+  busy.value = true
+  for (const f of changed.value) await attempt(() => api.Update(f.id))
+  await refresh()
+  busy.value = false
+}
+
 function indexed(file: MailFile): string {
   const others = file.others ? ` and ${count(file.others, 'other item')}` : ''
   return `${count(file.emails, 'email')}${others} indexed`
@@ -99,6 +109,15 @@ const words: Record<string, string> = {
       <Button size="md" @click="resetIndex">Start a new index</Button>
     </div>
     <DropZone class="mt-6 shrink-0" :busy="busy" @choose="choose" />
+    <div
+      v-if="changed.length > 1"
+      class="mt-5 flex shrink-0 items-center justify-between gap-3 text-sm"
+    >
+      <p>{{ count(changed.length, 'file') }} can be updated.</p>
+      <Button variant="outline" size="sm" :disabled="busy" @click="updateAll"
+        >Update all</Button
+      >
+    </div>
     <div
       v-if="files.length"
       class="mt-5 min-h-0 flex-1 overflow-auto rounded-lg border border-border bg-card"
@@ -151,7 +170,9 @@ const words: Record<string, string> = {
                 >{{
                   f.status === 'ready'
                     ? indexed(f)
-                    : (words[f.status] ?? f.status)
+                    : f.status === 'changed' && f.error
+                      ? 'Needs an update'
+                      : (words[f.status] ?? f.status)
                 }}</span
               >
               <span

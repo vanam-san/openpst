@@ -43,7 +43,7 @@ func (l *lazyNames) load(f *File) {
 		return
 	}
 	l.done = true
-	l.tags, l.back = map[PropName]uint16{}, map[uint16]PropName{}
+	l.tags = map[PropName]uint16{}
 	p, err := f.nodeProps(nidNames)
 	if err != nil {
 		return
@@ -51,6 +51,19 @@ func (l *lazyNames) load(f *File) {
 	sets, _ := p.bytes(0x0002)
 	entries, _ := p.bytes(0x0003)
 	texts, _ := p.bytes(0x0004)
+	l.back = Names(sets, entries, texts)
+	for tag, n := range l.back {
+		key := PropName{n.Set, n.ID, strings.ToLower(n.Text)}
+		if have, ok := l.tags[key]; !ok || tag > have {
+			l.tags[key] = tag // a later entry replaces an earlier one
+		}
+	}
+}
+
+// Names reads a list of named properties: their sets, the list itself, and the texts it points to.
+// Outlook data files and MSG files keep it in the same form.
+func Names(sets, entries, texts []byte) map[uint16]PropName {
+	out := map[uint16]PropName{}
 	le := binary.LittleEndian
 	for ; len(entries) >= 8; entries = entries[8:] {
 		id, kind, index := le.Uint32(entries), le.Uint16(entries[4:]), le.Uint16(entries[6:])
@@ -80,10 +93,9 @@ func (l *lazyNames) load(f *File) {
 			}
 			n.Text = utf16le(texts[int64(id)+4 : int64(id)+4+size])
 		}
-		tag := 0x8000 + index
-		l.tags[PropName{n.Set, n.ID, strings.ToLower(n.Text)}] = tag
-		l.back[tag] = n
+		out[0x8000+index] = n
 	}
+	return out
 }
 
 // tag returns the number this file uses for a named property, or 0.

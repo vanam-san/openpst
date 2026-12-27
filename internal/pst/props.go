@@ -60,6 +60,9 @@ func (a *Attachment) Raw() []Raw {
 
 // Properties lists everything stored with the recipient.
 func (r Recipient) Properties() []Property {
+	if r.p != nil {
+		return r.p.properties(display)
+	}
 	var out []Property
 	if r.row.t == nil {
 		return nil
@@ -76,6 +79,9 @@ func (r Recipient) Properties() []Property {
 
 // Raw returns every value stored with the recipient.
 func (r Recipient) Raw() []Raw {
+	if r.p != nil {
+		return r.p.raws()
+	}
 	var out []Raw
 	if r.row.t == nil {
 		return nil

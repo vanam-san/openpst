@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {
   Ellipsis,
+  Info,
   LockOpen,
   Paperclip,
   ShieldAlert,
@@ -185,6 +186,14 @@ const triggerClass =
               aria-hidden="true"
             />
             <span class="min-w-0">{{ line.text }}</span>
+          </p>
+          <p
+            v-for="n in email.notices"
+            :key="n"
+            class="flex gap-2 px-3 text-sm break-words text-muted-foreground select-text"
+          >
+            <Info class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            <span class="min-w-0">{{ n }}</span>
           </p>
           <p
             v-if="email.blocked"

@@ -21,6 +21,13 @@ type PageOptions struct {
 
 const maxEmbed = 200 << 20 // bytes of attached files in one page
 
+// printStyle makes all of an email reach the paper. On screen a part can scroll, but a printer cuts
+// off what doesn't fit. Parts that an email hides by giving them no height stay hidden.
+const printStyle = `@media print{[style*="max-height:0" i],[style*="max-height: 0" i]{display:none!important}` +
+	`html,body,div,section,article,main,center,blockquote,table,tbody,tr,td,th,pre,p,ul,ol{overflow:visible!important;max-height:none!important;height:auto!important}` +
+	`body *{max-width:100%!important;min-width:0!important;overflow-wrap:break-word;text-wrap-mode:wrap!important}pre,code,samp{overflow-wrap:anywhere!important}.openpst-fields th{text-wrap-mode:nowrap!important}` +
+	`img{height:auto!important}tr,img{break-inside:avoid}thead{display:table-header-group}}`
+
 // WritePage writes the email as one web page that needs nothing else, for printing and for
 // reading in any browser. Its policy stops it from loading anything. If some attachments can't be
 // read, the error is a *PartialError.
@@ -37,29 +44,13 @@ func (m *Message) WritePage(out io.Writer, o PageOptions) error {
 		`.openpst-fields{border-collapse:collapse;margin:0 0 12pt;padding:0;width:100%;border-bottom:1px solid #a9b5bd}`,
 		`.openpst-fields th{text-align:left;vertical-align:top;font-weight:600;padding:1pt 12pt 1pt 0;white-space:nowrap;width:1%}.openpst-fields td{padding:1pt 0;overflow-wrap:anywhere}.openpst-fields tr:last-child>*{padding-bottom:8pt}`,
 		`.openpst-more{border-top:1px solid #a9b5bd;margin-top:16pt;padding-top:8pt}.openpst-more h2{font-size:12pt;margin:0 0 6pt}.openpst-more pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:9pt}.openpst-more small{color:#51616d;display:block}`,
-		`.openpst-text{white-space:pre-wrap;overflow-wrap:anywhere}img{max-width:100%}</style></head><body><h1>`, esc(m.Subject), `</h1><table class="openpst-fields">`)
+		`.openpst-text{white-space:pre-wrap;overflow-wrap:anywhere}img{max-width:100%}`, printStyle, `</style></head><body><h1>`, esc(m.Subject), `</h1><table class="openpst-fields">`)
 	row := func(name, value string) {
 		if value != "" {
 			put("<tr><th>", esc(name), "</th><td>", esc(value), "</td></tr>")
 		}
 	}
-	join := func(list []Address) string {
-		var out []string
-		for _, a := range list {
-			out = append(out, a.String())
-		}
-		return strings.Join(out, "; ")
-	}
-	if m.Kind == "email" || m.Kind == "" {
-		row("From", m.From.String())
-		row("To", join(m.To))
-		row("Cc", join(m.Cc))
-		row("Bcc", join(m.Bcc))
-		if !m.Date.IsZero() {
-			row("Date", m.Date.Local().Format("2 January 2006, 15:04"))
-		}
-	}
-	for _, f := range m.Details {
+	for _, f := range m.summary() {
 		row(f.Name, f.Value)
 	}
 	var files []*Attachment

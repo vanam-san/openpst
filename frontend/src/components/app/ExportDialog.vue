@@ -23,7 +23,9 @@ watch(target, (now) => {
 const whole = computed(() => target.value?.folder === 0)
 const sample = computed(() => {
   if (!o.value) return ''
-  const ending = { html: '.html', eml: '.eml', msg: '.msg' }[o.value.format]
+  const ending = { html: '.html', eml: '.eml', msg: '.msg', txt: '.txt' }[
+    o.value.format
+  ]
   return sampleName(o.value.name, ending ?? '.html')
 })
 
@@ -40,8 +42,9 @@ const whats = [
 ]
 const formats = [
   { id: 'html', text: 'Web page (HTML)' },
-  { id: 'eml', text: 'EML, for other mail apps' },
+  { id: 'eml', text: 'EML, for most mail apps' },
   { id: 'msg', text: 'MSG, for Outlook' },
+  { id: 'txt', text: 'Plain text (TXT)' },
   { id: 'original', text: 'Only the message text, as it was stored' },
 ]
 const check = 'flex w-fit items-center gap-2.5 text-sm'
