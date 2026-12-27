@@ -27,7 +27,7 @@ Search and read Outlook PST and OST files on Windows 11, without Outlook. OpenPS
 
 ## Install
 
-1. Download `OpenPST_1.1.0_x64-setup.exe` from [Releases](https://github.com/vanam-san/openpst/releases).
+1. Download `OpenPST_1.1.1_x64-setup.exe` from [Releases](https://github.com/vanam-san/openpst/releases).
 2. Run it. You don't need administrator rights. The installer is not signed, so Windows SmartScreen warns about it: select **More info**, then **Run anyway**.
 
 OpenPST needs 64-bit Windows 11.

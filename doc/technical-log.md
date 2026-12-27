@@ -2,7 +2,16 @@
 
 The history is complete.
 
-## Not committed yet: fix indexing that gets stuck
+## Version 1.1.1 (not committed yet)
+
+Sets the version to 1.1.1. The commit ID is added on the next refresh, because it is assigned after this is written.
+
+| Path | Status |
+| --- | --- |
+| `build/windows/info.json`, `installer.nsi`, `openpst.manifest` | M |
+| `README.md`, `doc/releases.md`, `doc/technical-log.md` | M |
+
+## `54d46ff` fix(ingest): stop indexing from getting stuck
 
 Removing a file while it was being indexed no longer leaves its old job running, which kept the drive busy and left emails in the index. Partly indexed files carry on when the app opens, files added later start by themselves, and the progress screen shows **Preparing** while a file is opened or its old emails are cleared.
 
