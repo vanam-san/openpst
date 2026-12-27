@@ -74,14 +74,15 @@ func New(desktop Desktop, version, configDir, dataDir string) *Service {
 	}
 	s.settings = loadSettings(s.settingsPath, dataDir)
 	s.library.s = s
-	s.openIndex()
+	s.openIndex(true)
 	go s.announce()
 	go s.library.tidy(s.quit)
 	go removeOldTemp()
 	return s
 }
 
-func (s *Service) openIndex() {
+// openIndex opens the index. With resume, files that were partly indexed continue.
+func (s *Service) openIndex(resume bool) {
 	x, err := index.Open(s.settings.IndexDir)
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -94,8 +95,16 @@ func (s *Service) openIndex() {
 	q := s.q
 	go func() {
 		_ = q.Check()
+		if resume {
+			s.mu.Lock()
+			if s.q == q { // not closed or moved meanwhile
+				_ = q.Resume()
+			}
+			s.mu.Unlock()
+		}
 		_ = x.Load()
 		s.touch()
+		_ = x.ClearLeftovers(context.Background())
 	}()
 }
 
@@ -415,7 +424,7 @@ func (s *Service) moveIndex(dir string) error {
 		s.x, s.q = nil, nil
 		s.mu.Unlock()
 		if err := x.Close(); err != nil {
-			s.openIndex()
+			s.openIndex(false)
 			return err
 		}
 		in, err := os.Open(from)
@@ -424,12 +433,12 @@ func (s *Service) moveIndex(dir string) error {
 			in.Close()
 		}
 		if err != nil {
-			s.openIndex()
+			s.openIndex(false)
 			return fmt.Errorf("The index could not be moved: %w", err)
 		}
 	}
 	err := s.change(func(set *Settings) { set.IndexDir = dir })
-	s.openIndex()
+	s.openIndex(false)
 	if err != nil {
 		return err
 	}
@@ -457,7 +466,7 @@ func (s *Service) ResetIndex() error {
 	}
 	_ = os.Remove(path + "-wal")
 	_ = os.Remove(path + "-shm")
-	s.openIndex()
+	s.openIndex(false)
 	s.touch()
 	return nil
 }

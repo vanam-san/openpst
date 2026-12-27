@@ -50,7 +50,7 @@ flowchart TB
 
 **MSG files.** `internal/msg` reads every property in a MSG file and hands them to `internal/pst` as a message in memory. From there on a MSG file and an item in a data file go through the same code, so both show the same kinds, details and properties. A file that can't be read this way goes to mailparse.
 
-**Indexing.** Files on the same drive are read one at a time, because a mechanical drive is slow at jumping around. Files on different drives are read at the same time. Emails are written in batches, and each batch saves the position in the same transaction. After a pause or crash, indexing continues from the last batch.
+**Indexing.** Files on the same drive are read one at a time, because a mechanical drive is slow at jumping around. Files on different drives are read at the same time. Emails are written in batches, and each batch saves the position in the same transaction. After a pause or crash, indexing continues from the last batch, and files that were partly read continue when the app opens. A file being removed or updated is held, so the queue can't start it again until that is done. When the app opens, it also deletes emails whose file is no longer in the list.
 
 **Searching.** The full-text table holds words but not the text itself, so a body can't be read back from it as sentences. Dates, files and folders are also kept in memory in date order. That gives an exact count and quick sorting for a million emails. The screens ask for 50 rows at a time.
 

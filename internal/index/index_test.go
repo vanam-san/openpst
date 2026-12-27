@@ -84,6 +84,36 @@ func TestKinds(t *testing.T) {
 }
 
 // TestUpgrade opens an index made by OpenPST 0.1.0.
+func TestClearLeftovers(t *testing.T) {
+	x, err := Open(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer x.Close()
+	id, err := x.AddSource(Source{Path: "a.pst", Status: Ready})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, source := range []int64{id, 98, 99} { // the last two are not in the list
+		folders, err := x.Start(source, 1, []Folder{{Node: 1, Path: "Inbox"}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := x.Add(source, []Email{{Folder: folders[1], Subject: "hello"}}, 0, 1); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := x.ClearLeftovers(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	for _, q := range []string{"SELECT count(*) FROM emails", "SELECT count(*) FROM folders", "SELECT count(*) FROM words WHERE words MATCH 'hello'"} {
+		var n int
+		if err := x.read.QueryRow(q).Scan(&n); err != nil || n != 1 {
+			t.Error(q, n, err)
+		}
+	}
+}
+
 func TestUpgrade(t *testing.T) {
 	dir := t.TempDir()
 	db, err := sql.Open("sqlite", "file:"+filepath.ToSlash(filepath.Join(dir, FileName))+"?_pragma=journal_mode(wal)")

@@ -41,6 +41,7 @@ type Queue struct {
 	ctx    context.Context
 	cancel context.CancelFunc
 	active map[int64]*job
+	held   map[int64]int // files being removed or updated, which must not start
 	wg     sync.WaitGroup
 }
 
@@ -51,7 +52,7 @@ type job struct {
 }
 
 func New(x *index.Index, notify func()) *Queue {
-	return &Queue{x: x, notify: notify, active: map[int64]*job{}}
+	return &Queue{x: x, notify: notify, active: map[int64]*job{}, held: map[int64]int{}}
 }
 
 // Running reports whether the queue is working or paused.
@@ -72,6 +73,22 @@ func (q *Queue) Start() {
 	q.schedule()
 }
 
+// Resume continues with files that were partly read when the app closed. Files that were never
+// started keep waiting for Start.
+func (q *Queue) Resume() error {
+	sources, err := q.x.Sources()
+	if err != nil {
+		return err
+	}
+	for _, s := range sources {
+		if s.Status == index.Waiting && (s.Total > 0 || s.ModTime == 0) {
+			q.Start()
+			break
+		}
+	}
+	return nil
+}
+
 // Pause stops after the emails being saved now and returns once everything has stopped.
 func (q *Queue) Pause() {
 	q.mu.Lock()
@@ -87,13 +104,14 @@ func (q *Queue) Pause() {
 // schedule starts the next waiting file on every drive that is free.
 func (q *Queue) schedule() {
 	defer q.notify()
-	sources, err := q.x.Sources()
-	if err != nil {
-		return
-	}
 	q.mu.Lock()
 	defer q.mu.Unlock()
 	if !q.run {
+		return
+	}
+	// Read under the lock, so that a file held or removed meanwhile is not started.
+	sources, err := q.x.Sources()
+	if err != nil {
 		return
 	}
 	busy := map[string]bool{}
@@ -101,7 +119,7 @@ func (q *Queue) schedule() {
 		busy[j.drive] = true
 	}
 	for _, s := range sources {
-		if s.Status != index.Waiting || q.active[s.ID] != nil {
+		if s.Status != index.Waiting || q.active[s.ID] != nil || q.held[s.ID] > 0 {
 			continue
 		}
 		d := drive.Of(s.Path).ID
@@ -124,15 +142,23 @@ func (q *Queue) schedule() {
 	}
 }
 
-// stop ends work on one file and waits for it.
-func (q *Queue) stop(id int64) {
+// stop ends work on one file and waits for it. The file can't start again until release is called.
+func (q *Queue) stop(id int64) (release func()) {
 	q.mu.Lock()
+	q.held[id]++
 	j := q.active[id]
 	q.mu.Unlock()
 	if j != nil {
 		j.cancel()
 		<-j.done
 	}
+	return sync.OnceFunc(func() {
+		q.mu.Lock()
+		defer q.mu.Unlock()
+		if q.held[id]--; q.held[id] == 0 {
+			delete(q.held, id)
+		}
+	})
 }
 
 // Describe explains an error from opening or reading a file in plain words.
@@ -202,7 +228,8 @@ func probe(path string) (key string, protected bool, err error) {
 	return f.Key(), f.Protected(), nil
 }
 
-// Add puts a file in the list. It is indexed after Start.
+// Add puts a file in the list. It is indexed after Start, or right away if the queue was started
+// before and is not paused.
 func (q *Queue) Add(path string) (index.Source, error) {
 	path, err := filepath.Abs(path)
 	if err != nil {
@@ -247,7 +274,7 @@ func (q *Queue) Add(path string) (index.Source, error) {
 	if s.ID, err = q.x.AddSource(s); err != nil {
 		return s, err
 	}
-	q.notify()
+	q.schedule()
 	return s, nil
 }
 
@@ -288,7 +315,7 @@ func (q *Queue) Skip(id int64) error {
 
 // Remove takes a file out of the list and deletes its index. The file itself is not touched.
 func (q *Queue) Remove(id int64) error {
-	q.stop(id)
+	defer q.stop(id)()
 	defer q.notify()
 	// If the app closes before this is done, Check finishes it.
 	if err := q.x.SetStatus(id, index.Removing, ""); err != nil {
@@ -300,7 +327,8 @@ func (q *Queue) Remove(id int64) error {
 
 // Update indexes a file again from the start.
 func (q *Queue) Update(id int64) error {
-	q.stop(id)
+	release := q.stop(id)
+	defer release()
 	s, err := q.x.Source(id)
 	if err != nil {
 		return err
@@ -312,6 +340,7 @@ func (q *Queue) Update(id int64) error {
 	if err := q.x.SetFile(id, s.Path, s.Name, s.Size, 0); err != nil {
 		return err
 	}
+	release()
 	return q.Retry(id)
 }
 
@@ -359,7 +388,7 @@ func (q *Queue) Locate(id int64, path string) error {
 
 // settle gives a file that is available again the status it had.
 func (q *Queue) settle(s index.Source) error {
-	defer q.notify()
+	defer q.schedule()
 	status := index.Waiting
 	if !s.Unlocked {
 		status = index.Locked
@@ -447,21 +476,39 @@ func (q *Queue) read(ctx context.Context, id int64) error {
 	if err != nil {
 		return err
 	}
-	if info.Size() != s.Size || info.ModTime().UnixNano() != s.ModTime {
-		// A different version of the file: what was indexed may not match any more.
+	again := changed(s, info)
+	if again {
+		// A different version of the file: what was indexed may not match any more. The version stays
+		// unknown until reading starts, so if this is interrupted it is done again.
+		if err := q.x.SetFile(id, s.Path, s.Name, info.Size(), 0); err != nil {
+			return err
+		}
+		if err := q.x.Reset(id); err != nil {
+			return err
+		}
+		q.notify() // clearing can take a minute
 		if err := q.x.Clear(ctx, id, false); err != nil {
 			return err
 		}
-		if err := q.x.SetFile(id, s.Path, s.Name, info.Size(), info.ModTime().UnixNano()); err != nil {
-			return err
+		s.Size, s.Total, s.Done = info.Size(), 0, 0
+	} else if err := q.x.SetStatus(id, index.Indexing, ""); err != nil {
+		return err
+	}
+	q.notify()
+	seen := func() error {
+		if !again {
+			return nil
 		}
-		s.Done = 0
+		return q.x.SetFile(id, s.Path, s.Name, info.Size(), info.ModTime().UnixNano())
 	}
 	if free := drive.Free(q.x.Dir()); free < spareSpace+uint64(s.Size)/50 {
 		return errSpace
 	}
 	if Single(s.Path) {
-		return q.single(s)
+		if err := q.single(s); err != nil {
+			return err
+		}
+		return seen()
 	}
 	f, err := pst.Open(s.Path)
 	if err != nil {
@@ -494,6 +541,9 @@ func (q *Queue) read(ctx context.Context, id int64) error {
 	}
 	ids, err := q.x.Start(id, len(c.Messages), folders)
 	if err != nil {
+		return err
+	}
+	if err := seen(); err != nil {
 		return err
 	}
 	q.notify()

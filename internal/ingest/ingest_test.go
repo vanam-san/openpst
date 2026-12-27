@@ -389,6 +389,72 @@ func TestRemoveAndUpdate(t *testing.T) {
 	}
 }
 
+// TestRemoveWhileIndexing removes a file that is being read and adds it again. The first reading
+// must not go on, because it would keep the drive busy.
+func TestRemoveWhileIndexing(t *testing.T) {
+	a := start(t, t.TempDir())
+	for range 20 {
+		s := a.add(files + "small.pst")
+		a.q.Start()
+		for now, _ := a.x.Source(s.ID); now.Status == index.Waiting; now, _ = a.x.Source(s.ID) {
+			time.Sleep(time.Millisecond)
+		}
+		if err := a.q.Remove(s.ID); err != nil {
+			t.Fatal(err)
+		}
+		a.q.mu.Lock()
+		if a.q.active[s.ID] != nil || len(a.q.held) != 0 {
+			t.Error("a removed file is still being read")
+		}
+		a.q.mu.Unlock()
+	}
+	s := a.add(files + "small.pst")
+	if a.wait(s.ID, index.Ready); len(a.search(index.Query{})) != 200 {
+		t.Error("wrong number of emails after adding the file again")
+	}
+}
+
+// TestAddLater adds files after the queue was started.
+func TestAddLater(t *testing.T) {
+	a := start(t, t.TempDir())
+	one := a.add(files + "plain.eml")
+	a.q.Start()
+	a.wait(one.ID, index.Ready)
+	two := a.add(files + "small.pst")
+	a.wait(two.ID, index.Ready)
+	a.q.Pause()
+	three := a.add(files + "site-visit-notes.eml")
+	time.Sleep(50 * time.Millisecond)
+	if s, _ := a.x.Source(three.ID); s.Status != index.Waiting {
+		t.Errorf("a file added during a pause is %s", s.Status)
+	}
+}
+
+// TestUpdateInterrupted stops while the old emails are being cleared.
+func TestUpdateInterrupted(t *testing.T) {
+	a := start(t, t.TempDir())
+	other := a.add(files + "plain.eml") // clearing the only file is a single step
+	s := a.add(files + "small.pst")
+	a.q.Start()
+	a.wait(other.ID, index.Ready)
+	a.wait(s.ID, index.Ready)
+	a.q.Pause()
+	now, _ := a.x.Source(s.ID)
+	a.x.SetFile(s.ID, now.Path, now.Name, now.Size, 0) // as Update does
+	canceled, cancel := context.WithCancel(context.Background())
+	cancel()
+	a.q.index(canceled, s.ID)
+	if s, _ = a.x.Source(s.ID); s.Status != index.Waiting || s.Done != 0 || s.Total != 0 || s.ModTime != 0 {
+		t.Errorf("%+v", s)
+	}
+	if err := a.q.Resume(); err != nil {
+		t.Fatal(err)
+	}
+	if s = a.wait(s.ID, index.Ready); s.ModTime == 0 || len(a.search(index.Query{})) != 201 {
+		t.Errorf("%+v", s)
+	}
+}
+
 func TestMovedChangedMissing(t *testing.T) {
 	a := start(t, t.TempDir())
 	dir := t.TempDir()

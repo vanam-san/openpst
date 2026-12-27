@@ -201,6 +201,37 @@ func TestSettingsAndRestart(t *testing.T) {
 	}
 }
 
+// TestCarryOn opens the app again after it closed with files in the queue.
+func TestCarryOn(t *testing.T) {
+	for _, begun := range []bool{true, false} {
+		home := t.TempDir()
+		k := start(t, home)
+		if bad, err := k.s.AddFiles([]string{files + "small.pst"}); err != nil || len(bad) > 0 {
+			t.Fatal(bad, err)
+		}
+		if begun {
+			x, _, _ := k.s.parts()
+			if _, err := x.Start(1, 200, nil); err != nil {
+				t.Fatal(err)
+			}
+		}
+		k.s.Close()
+
+		k = start(t, home)
+		if begun {
+			k.settle()
+			if n := len(k.search(index.Query{})); n != 200 {
+				t.Error(n)
+			}
+			continue
+		}
+		time.Sleep(200 * time.Millisecond)
+		if state, _ := k.s.State(); state.Files[0].Status != index.Waiting {
+			t.Errorf("a file that was never started is %s", state.Files[0].Status)
+		}
+	}
+}
+
 func TestMoveIndex(t *testing.T) {
 	k := start(t, t.TempDir())
 	k.index(files + "small.pst")

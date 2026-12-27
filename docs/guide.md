@@ -6,7 +6,7 @@ Drop PST, OST, MSG and EML files on the window, or select **Choose files**. You 
 
 If a PST has a password, OpenPST asks for it. OST files have no password of their own. You can skip the file and unlock it later. OpenPST doesn't store the password and can't recover a lost one. Once a file is unlocked and indexed it stays searchable, so anyone who can use your Windows account can search it.
 
-Select **Index files** to make the files searchable. You can search each file as soon as it is ready. You can pause, or close OpenPST, and continue later. To look through the folders of a file you don't need an index: select **Browse** beside it.
+Select **Index files** to make the files searchable. You can search each file as soon as it is ready. You can pause, or close OpenPST. The next time you open it, files that were partly indexed carry on by themselves. Files you add after indexing has started are indexed too, unless you paused it. To look through the folders of a file you don't need an index: select **Browse** beside it.
 
 ## Search
 

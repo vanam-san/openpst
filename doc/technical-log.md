@@ -2,6 +2,26 @@
 
 The history is complete.
 
+## Not committed yet: fix indexing that gets stuck
+
+Removing a file while it was being indexed no longer leaves its old job running, which kept the drive busy and left emails in the index. Partly indexed files carry on when the app opens, files added later start by themselves, and the progress screen shows **Preparing** while a file is opened or its old emails are cleared.
+
+| Path | Status | What changed |
+| --- | --- | --- |
+| `internal/ingest/ingest.go`, `ingest_test.go` | M | Holds files being removed or updated; `Resume`; starts files added later |
+| `internal/index/index.go`, `index_test.go` | M | `Reset`; `ClearLeftovers` deletes emails of files no longer in the list |
+| `internal/app/service.go`, `app_test.go` | M | Carries on and deletes leftovers when the app opens |
+| `frontend/src/views/IndexingView.vue`, `views.test.ts` | M | **Preparing** |
+| `docs/guide.md`, `doc/architecture.md`, `doc/technical-log.md` | M | Documentation |
+
+## `d1cae6c` docs: record version 1.1.0
+
+Records the release date and the commit ID of version 1.1.0.
+
+| Path | Status |
+| --- | --- |
+| `doc/releases.md`, `doc/technical-log.md` | M |
+
 ## `79b47da` chore(release): v1.1.0
 
 Reads MSG files in full, protects source files from being saved over, reports more damage, opens `winmail.dat`, keeps attachment dates, lists Cc, saves plain text, prints whole emails, and names releases `OpenPST_<version>_x64-setup.exe` with `SHA256SUMS.txt`.

@@ -298,6 +298,14 @@ func (x *Index) SetStatus(id int64, status Status, message string) error {
 	})
 }
 
+// Reset shows a file as being read from the start, before its old emails are cleared.
+func (x *Index) Reset(id int64) error {
+	return x.tx(func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE sources SET status = ?, error = '', total = 0, done = 0, emails = 0, others = 0, damaged = 0 WHERE id = ?", Indexing, id)
+		return err
+	})
+}
+
 // Unlock records that the user gave a file's password.
 func (x *Index) Unlock(id int64) error {
 	return x.tx(func(tx *sql.Tx) error {
@@ -413,6 +421,34 @@ func (x *Index) Clear(ctx context.Context, id int64, remove bool) error {
 		_, _ = x.write.Exec("PRAGMA wal_checkpoint(TRUNCATE)")
 	}
 	return err
+}
+
+// ClearLeftovers removes emails and folders of files that are no longer in the list. Versions up to
+// 1.1.0 could leave them behind when a file was removed while it was being indexed.
+func (x *Index) ClearLeftovers(ctx context.Context) error {
+	rows, err := x.read.QueryContext(ctx, `SELECT source FROM emails WHERE source NOT IN (SELECT id FROM sources)
+		UNION SELECT source FROM folders WHERE source NOT IN (SELECT id FROM sources)`)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+	var ids []int64
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			return err
+		}
+		ids = append(ids, id)
+	}
+	if err := rows.Err(); err != nil {
+		return err
+	}
+	for _, id := range ids {
+		if err := x.Clear(ctx, id, true); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // clearEmails removes the emails of a file. A million take a few seconds when the index holds

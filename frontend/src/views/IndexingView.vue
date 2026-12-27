@@ -19,7 +19,10 @@ const total = computed(() =>
 )
 const done = computed(() => counted.value.reduce((n, f) => n + f.done, 0))
 const unopened = computed(
-  () => counted.value.filter((f) => f.status === 'waiting' && !f.emails).length,
+  () =>
+    counted.value.filter(
+      (f) => ['waiting', 'indexing'].includes(f.status) && !f.total,
+    ).length,
 )
 const finished = computed(() => !queued.value.length)
 const share = computed(() => {
@@ -115,6 +118,11 @@ const slow = computed(() =>
                   Indexed</span
                 >
               </template>
+              <span
+                v-else-if="f.status === 'indexing' && !f.total"
+                class="text-muted-foreground"
+                >Preparing</span
+              >
               <template v-else-if="f.status === 'indexing'">
                 {{ state?.running ? 'Indexing' : 'Paused' }},
                 {{ percent(f.done, f.total) }}%

@@ -145,6 +145,15 @@ it('counts progress by items', () => {
   expect(text).toContain('Indexed, 2 emails partly damaged')
 })
 
+it('says when a file is being prepared', () => {
+  const none = { total: 0, done: 0, emails: 0 }
+  setFiles([file(1, { status: 'indexing', ...none } as never)], true)
+  const text = mount(IndexingView).text()
+  expect(text).toContain('Preparing')
+  expect(text).toContain('1 file not opened yet')
+  expect(text).not.toContain('Waiting for drive')
+})
+
 it('asks for passwords one file at a time and can skip', async () => {
   setFiles([
     file(1, { status: 'locked' } as never),
