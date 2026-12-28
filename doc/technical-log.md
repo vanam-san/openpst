@@ -2,9 +2,23 @@
 
 The history is complete.
 
-## Version 1.1.1 (not committed yet)
+## Keep the index with the app and delete it on uninstall (not committed yet)
 
-Sets the version to 1.1.1. The commit ID is added on the next refresh, because it is assigned after this is written.
+A new index goes in the installation folder if that is inside the user's own folder and can be written to, otherwise in `%LOCALAPPDATA%\OpenPST`. OpenPST asks for the folder before the first file is indexed. The uninstaller now deletes the index and settings by default, also in a silent uninstall and also when the user moved the index. If the index can't be deleted, `settings.json` stays, because it names the folder. Before, deleting was an optional box that missed a moved index. Moving the index now takes everything along, also from a full drive, where emails could be lost before. The screens change theme without grey buttons, the window opens in the saved theme, and the focus outline is clearer in light mode.
+
+| Path | Status | What changed |
+| --- | --- | --- |
+| `internal/app/place.go`, `place_test.go` | A | Picks the default folder; deletes the index |
+| `internal/app/service.go`, `settings.go`, `main.go` | M | Saves the index folder; moving the index leaves nothing behind; `--delete-index`; opens in the saved theme |
+| `build/windows/installer.nsi` | M | Deletes the index and settings unless the user keeps them |
+| `frontend/src/components/app/IndexFolderDialog.vue` | A | Asks for the index folder |
+| `frontend/src/views/FilesView.vue`, `IndexingView.vue`, `views.test.ts` | M | Shows the index folder; same header on both screens |
+| `frontend/src/App.vue`, `style.css`, `useTheme.ts`, `EmailBody.vue`, `DialogOverlay.vue` | M | Themes |
+| `docs/guide.md`, `doc/architecture.md`, `doc/technical-log.md`, `testdata/screenshots/` | M | Documentation |
+
+## `1833764` chore(release): v1.1.1
+
+Sets the version to 1.1.1.
 
 | Path | Status |
 | --- | --- |

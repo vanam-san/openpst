@@ -20,19 +20,26 @@ const { state, view, start } = useApp()
 const { unselected } = useSearch()
 const started = ref(false)
 
-useTheme().apply()
+const { apply } = useTheme()
+
 onMounted(async () => {
   useExport().start()
   await start()
   unselected.value = state.value?.settings.unselected ?? []
   rememberSelection()
+  apply()
   started.value = true
 })
 </script>
 
 <template>
   <!-- Wails lets files be dropped only on elements with this attribute. -->
-  <div class="h-screen" data-file-drop-target>
+  <!-- Until the saved theme is known, the window shows its own colour from main.go. -->
+  <div
+    class="h-screen"
+    :class="{ 'bg-background': started }"
+    data-file-drop-target
+  >
     <template v-if="started">
       <FilesView v-if="view === 'files'" />
       <IndexingView v-else-if="view === 'indexing'" />

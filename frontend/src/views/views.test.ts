@@ -21,6 +21,7 @@ const api = vi.hoisted(() => ({
   Skip: vi.fn(),
   Unlock: vi.fn(),
   StartIndexing: vi.fn(),
+  ChangeIndexFolder: vi.fn(),
   SetTheme: vi.fn(),
   Folders: vi.fn(),
   Tree: vi.fn(),
@@ -128,6 +129,58 @@ it('offers to index waiting files', async () => {
   await flushPromises()
   expect(api.StartIndexing).toHaveBeenCalled()
   expect(useApp().view.value).toBe('indexing')
+})
+
+it('asks where the index goes before the first file is indexed', async () => {
+  setFiles([file(1, { status: 'waiting', emails: 0, done: 0 } as never)])
+  api.State.mockResolvedValue(useApp().state.value)
+  useApp().view.value = 'files'
+  const view = mount(FilesView, { attachTo: document.body })
+  const press = async (name: string) => {
+    const all = [...document.querySelectorAll('button')]
+    all
+      .filter((b) => b.textContent?.trim() === name)
+      .at(-1)
+      ?.click()
+    await flushPromises()
+  }
+  await press('Index 1 file')
+  const dialog = document.querySelector('[role="dialog"]')
+  expect(dialog?.textContent).toContain('C:\\x')
+  expect(dialog?.textContent).toContain('1 GB free on C: SSD')
+  expect(api.StartIndexing).not.toHaveBeenCalled()
+  expect(document.activeElement?.textContent?.trim()).toBe('Start indexing')
+  await press('Change')
+  expect(api.ChangeIndexFolder).toHaveBeenCalled()
+  expect(api.StartIndexing).not.toHaveBeenCalled()
+  await press('Start indexing')
+  expect(api.StartIndexing).toHaveBeenCalled()
+  expect(useApp().view.value).toBe('indexing')
+  view.unmount()
+})
+
+it('shows progress instead of asking while indexing runs', async () => {
+  setFiles([file(1, { status: 'waiting', done: 0 } as never)], true)
+  useApp().view.value = 'files'
+  const view = mount(FilesView, { attachTo: document.body })
+  await view
+    .findAll('button')
+    .find((b) => b.text() === 'Show progress')
+    ?.trigger('click')
+  await flushPromises()
+  expect(document.querySelector('[role="dialog"]')).toBeNull()
+  expect(useApp().view.value).toBe('indexing')
+})
+
+it('carries on without asking for the folder again', async () => {
+  setFiles([file(1, { status: 'indexing', done: 5 } as never)])
+  const view = mount(FilesView)
+  await view
+    .findAll('button')
+    .find((b) => b.text() === 'Index 1 file')
+    ?.trigger('click')
+  await flushPromises()
+  expect(api.StartIndexing).toHaveBeenCalled()
 })
 
 it('counts progress by items', () => {

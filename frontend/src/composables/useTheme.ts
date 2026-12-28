@@ -12,11 +12,16 @@ export function useTheme() {
     theme.value === 'system' ? system.value : theme.value === 'dark',
   )
 
-  /** Call once, from the root component. */
+  /** Call once, from the root component, when the saved theme is known. */
   function apply() {
+    const root = document.documentElement
     watchEffect(() => {
-      document.documentElement.classList.toggle('dark', dark.value)
-      document.documentElement.style.colorScheme = dark.value ? 'dark' : 'light'
+      // Buttons fade between colours, and would lag behind the rest of the screen.
+      root.classList.add('changing-theme')
+      root.classList.toggle('dark', dark.value)
+      root.style.colorScheme = dark.value ? 'dark' : 'light'
+      void getComputedStyle(root).color // draws the new colours before fading is back
+      requestAnimationFrame(() => root.classList.remove('changing-theme'))
     })
   }
 
