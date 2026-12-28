@@ -2,6 +2,15 @@
 
 The history is complete.
 
+## Version 1.2.0 (not committed yet)
+
+Sets the version to 1.2.0. The commit ID is added on the next refresh, because it is assigned after this is written.
+
+| Path | Status |
+| --- | --- |
+| `build/windows/info.json`, `installer.nsi`, `openpst.manifest` | M |
+| `README.md`, `doc/releases.md`, `doc/technical-log.md` | M |
+
 ## Keep the index with the app and delete it on uninstall (not committed yet)
 
 A new index goes in the installation folder if that is inside the user's own folder and can be written to, otherwise in `%LOCALAPPDATA%\OpenPST`. OpenPST asks for the folder before the first file is indexed. The uninstaller now deletes the index and settings by default, also in a silent uninstall and also when the user moved the index. If the index can't be deleted, `settings.json` stays, because it names the folder. Before, deleting was an optional box that missed a moved index. Moving the index now takes everything along, also from a full drive, where emails could be lost before. The screens change theme without grey buttons, the window opens in the saved theme, and the focus outline is clearer in light mode.
