@@ -15,7 +15,7 @@ const page = computed(
   () => `<!doctype html><html><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
 <style>html{background:#fff;color:#16222b;overflow-y:hidden}body{margin:0;padding:16px 20px 20px;font:15px/1.5 "Segoe UI",sans-serif;overflow-wrap:break-word}
-img{max-width:100%}[data-href]{color:#0b5f73;text-decoration:underline;cursor:pointer}[data-href]:focus-visible{outline:3px solid #e0a100}mark{background:#ffe08a;color:#16222b}</style>
+img{max-width:100%}[data-href]{color:#0b5f73;text-decoration:underline;cursor:pointer}[data-href]:focus-visible{outline:3px solid #b57c00}mark{background:#ffe08a;color:#16222b}</style>
 </head><body>${props.email.html}</body></html>`,
 )
 const frame = useTemplateRef<HTMLIFrameElement>('frame')

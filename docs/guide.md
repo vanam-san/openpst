@@ -6,7 +6,7 @@ Drop PST, OST, MSG and EML files on the window, or select **Choose files**. You 
 
 If a PST has a password, OpenPST asks for it. OST files have no password of their own. You can skip the file and unlock it later. OpenPST doesn't store the password and can't recover a lost one. Once a file is unlocked and indexed it stays searchable, so anyone who can use your Windows account can search it.
 
-Select **Index files** to make the files searchable. You can search each file as soon as it is ready. You can pause, or close OpenPST. The next time you open it, files that were partly indexed carry on by themselves. Files you add after indexing has started are indexed too, unless you paused it. To look through the folders of a file you don't need an index: select **Browse** beside it.
+Select **Index files** to make the files searchable. The first time, OpenPST shows the folder for the search index and lets you choose another. You can move the index later with **Change** on the **Files** screen. You can search each file as soon as it is ready. You can pause, or close OpenPST. The next time you open it, files that were partly indexed carry on by themselves. Files you add after indexing has started are indexed too, unless you paused it. To look through the folders of a file you don't need an index: select **Browse** beside it.
 
 ## Search
 
@@ -120,14 +120,16 @@ OpenPST keeps these files, and nothing else:
 
 | What | Where |
 | --- | --- |
-| Search index | `%LOCALAPPDATA%\OpenPST`, unless you change it on the first screen |
+| Search index | The `index` folder where OpenPST is installed, unless you choose another. It is `%LOCALAPPDATA%\OpenPST` if OpenPST can't write to that folder, or if you installed it outside your own user folder, where other people who use the PC could read the index. An index made by version 1.1.1 or earlier stays where it is |
 | Web view files | `%LOCALAPPDATA%\OpenPST\webview` |
 | Settings | `%APPDATA%\OpenPST\settings.json` |
 | Attachments you opened in another app | `%TEMP%`, until you close OpenPST |
 
+If you start a new index because the old one can't be opened, the old one stays beside it under another name. It is deleted together with the index when you uninstall. If you choose another folder while the index can't be opened, OpenPST leaves the old index where it is and tells you, so you can delete it yourself.
+
 **The index is not encrypted.** It holds subjects, names, the first lines of each email, and the words in every email. Keep it as private as the PST files. An index on an SSD is much faster than one on a mechanical drive.
 
-Uninstalling removes the app. The uninstaller has a box you can tick to delete the index and settings too. Your PST, OST, MSG and EML files are never touched.
+Uninstalling removes the app, the index and the settings, also when you moved the index. To keep the index and settings for next time, clear **Search index and settings** in the uninstaller. If the index can't be deleted, for example because its drive isn't connected, the uninstaller says so and keeps `settings.json`, which names the folder. A silent uninstall shows no message, but keeps that file too. Installing a new version over the old one keeps everything. Your PST, OST, MSG and EML files are never touched.
 
 ## Open MSG and EML files with OpenPST
 

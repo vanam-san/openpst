@@ -64,15 +64,21 @@ type driveSeen struct {
 	at   time.Time
 }
 
-// New starts the service. configDir holds the settings, dataDir the search index unless the user
+// New starts the service. configDir holds the settings, indexDir the search index unless the user
 // chose another folder.
-func New(desktop Desktop, version, configDir, dataDir string) *Service {
+func New(desktop Desktop, version, configDir, indexDir string) *Service {
 	s := &Service{
 		desktop: desktop, version: version, settingsPath: filepath.Join(configDir, "settings.json"),
 		rest:   time.AfterFunc(5*time.Second, debug.FreeOSMemory),
 		drives: map[string]driveSeen{}, changed: make(chan struct{}, 1), quit: make(chan struct{}),
 	}
-	s.settings = loadSettings(s.settingsPath, dataDir)
+	var damaged error
+	s.settings, damaged = loadSettings(s.settingsPath, indexDir)
+	// The index is found again after the app is installed to another folder. With OPENPST_HOME both
+	// folders are the same and may be on a USB drive, whose letter changes.
+	if indexDir != configDir && damaged == nil {
+		_ = s.settings.save(s.settingsPath)
+	}
 	s.library.s = s
 	s.openIndex(true)
 	go s.announce()
@@ -359,6 +365,15 @@ func (s *Service) Locate(id int64) (bool, error) {
 	return true, nil
 }
 
+// Dark reports whether the window starts dark. system says whether Windows is.
+//
+//wails:ignore
+func (s *Service) Dark(system bool) bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.settings.Theme == "dark" || s.settings.Theme == "system" && system
+}
+
 // SetTheme saves the chosen theme.
 func (s *Service) SetTheme(theme string) error {
 	return s.change(func(set *Settings) {
@@ -412,8 +427,17 @@ func (s *Service) moveIndex(dir string) error {
 	if _, err := os.Stat(to); err == nil {
 		return errors.New("This folder already holds an OpenPST index. Choose another folder.")
 	}
-	from := filepath.Join(old, index.FileName)
-	if info, err := os.Stat(from); err == nil && drive.Free(dir) < uint64(info.Size())*11/10 {
+	files, err := indexFiles(old)
+	if err != nil && x != nil {
+		return fmt.Errorf("The index could not be moved: %w", err)
+	}
+	var size uint64
+	for _, p := range files {
+		if info, err := os.Stat(p); err == nil {
+			size += uint64(info.Size())
+		}
+	}
+	if drive.Free(dir) < size/10*11 {
 		return errors.New("There isn't enough free space in this folder for the index.")
 	}
 	running := q != nil && q.Running()
@@ -427,31 +451,68 @@ func (s *Service) moveIndex(dir string) error {
 			s.openIndex(false)
 			return err
 		}
-		in, err := os.Open(from)
-		if err == nil {
-			err = disk.Replace(to, func(out *os.File) error { _, err := io.Copy(out, in); return err })
-			in.Close()
+		if files, err = indexFiles(old); err == nil {
+			err = copyIndex(files, dir)
 		}
 		if err != nil {
 			s.openIndex(false)
 			return fmt.Errorf("The index could not be moved: %w", err)
 		}
 	}
-	err := s.change(func(set *Settings) { set.IndexDir = dir })
+	err = s.change(func(set *Settings) { set.IndexDir = dir })
 	s.openIndex(false)
 	if err != nil {
 		return err
 	}
-	if _, now, err := s.parts(); err == nil && x != nil {
-		for _, suffix := range []string{"", "-wal", "-shm"} {
-			_ = os.Remove(from + suffix)
+	if x != nil {
+		_, now, err := s.parts()
+		if err != nil {
+			s.touch()
+			return fmt.Errorf("The index doesn't open in the new folder. The old one is still in %s.", old)
 		}
 		if running {
 			now.Start()
 		}
+		s.touch()
+		if removeAll(files) != nil {
+			return fmt.Errorf("The index was moved, but the old copy in %s could not be deleted. It holds text from your emails, so delete it yourself.", old)
+		}
 	}
 	s.touch()
+	if x == nil {
+		return fmt.Errorf("OpenPST uses the new folder now. The old index could not be opened, so it was not moved. If %s still has a file named %s, delete it yourself: it holds text from your emails.", old, index.FileName)
+	}
 	return nil
+}
+
+// copyIndex copies the files of a closed index to dir, all or none. When its drive is full, the
+// newest emails are still in the -wal file.
+func copyIndex(files []string, dir string) error {
+	var made []string
+	for _, p := range files {
+		info, err := os.Stat(p)
+		if err == nil && (info.Size() == 0 || strings.HasSuffix(p, "-shm")) {
+			continue
+		}
+		if err == nil {
+			err = copyInto(dir, p)
+		}
+		if err != nil {
+			_ = removeAll(made)
+			return err
+		}
+		made = append(made, filepath.Join(dir, filepath.Base(p)))
+	}
+	return nil
+}
+
+func copyInto(dir, path string) error {
+	in, err := os.Open(path)
+	if err != nil {
+		return err
+	}
+	defer in.Close()
+	return disk.Replace(filepath.Join(dir, filepath.Base(path)), func(out *os.File) error { _, err := io.Copy(out, in); return err })
 }
 
 // ResetIndex starts with an empty index when the old one can't be opened. The old file is kept

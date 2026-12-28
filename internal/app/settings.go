@@ -2,6 +2,7 @@ package app
 
 import (
 	"encoding/json"
+	"errors"
 	"os"
 	"path/filepath"
 
@@ -19,10 +20,15 @@ type Settings struct {
 	Export export.Options `json:"export"` // the choices made last time
 }
 
-func loadSettings(path, defaultIndex string) Settings {
+// loadSettings returns usable settings in any case. The error says that there is a file, but that it
+// can't be read or is damaged.
+func loadSettings(path, defaultIndex string) (Settings, error) {
 	s := Settings{}
-	if b, err := os.ReadFile(path); err == nil {
-		_ = json.Unmarshal(b, &s) // a damaged file means default settings
+	b, err := os.ReadFile(path)
+	if err == nil {
+		err = json.Unmarshal(b, &s)
+	} else if errors.Is(err, os.ErrNotExist) {
+		err = nil
 	}
 	if s.Theme != "light" && s.Theme != "dark" {
 		s.Theme = "system"
@@ -40,7 +46,7 @@ func loadSettings(path, defaultIndex string) Settings {
 	if s.Unselected == nil {
 		s.Unselected = []int64{}
 	}
-	return s
+	return s, err
 }
 
 func (s Settings) save(path string) error {

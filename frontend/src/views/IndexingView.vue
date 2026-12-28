@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { Check, TriangleAlert } from 'lucide-vue-next'
 import { computed } from 'vue'
+import AppMark from '@/components/app/AppMark.vue'
+import ThemeButton from '@/components/app/ThemeButton.vue'
 import { Button } from '@/components/ui/button'
 import { useApp } from '@/composables/useApp'
 import { count, drive, percent } from '@/lib/format'
@@ -40,8 +42,9 @@ const slow = computed(() =>
 
 <template>
   <main class="mx-auto flex h-full max-w-270 flex-col px-8 py-7">
-    <div class="flex items-end justify-between gap-4" aria-live="polite">
-      <div>
+    <header class="flex items-start gap-4">
+      <AppMark class="mt-1 size-9 shrink-0" />
+      <div class="flex-1" aria-live="polite">
         <h1 class="text-[28px] leading-tight font-semibold">
           {{
             finished
@@ -63,10 +66,11 @@ const slow = computed(() =>
           >
         </p>
       </div>
-      <p class="text-[40px] leading-none font-semibold text-primary">
+      <p class="text-[40px] leading-11 font-semibold text-primary">
         {{ share }}%
       </p>
-    </div>
+      <ThemeButton />
+    </header>
     <div
       class="mt-4 h-3 shrink-0 overflow-hidden rounded-full bg-track"
       role="progressbar"

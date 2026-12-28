@@ -35,9 +35,15 @@ func version() string {
 var assets embed.FS
 
 func main() {
-	config, data, err := folders()
+	config, data, indexDir, err := folders()
 	if err != nil {
 		log.Fatal(err)
+	}
+	if len(os.Args) == 2 && os.Args[1] == "--delete-index" { // from the uninstaller
+		if err := app.DeleteIndex(config, indexDir); err != nil {
+			log.Fatal(err)
+		}
+		return
 	}
 	var (
 		service *app.Service
@@ -85,7 +91,7 @@ func main() {
 		// Wails calls this only for some ways of closing. Close does its work once.
 		OnShutdown: func() { service.Close() },
 	})
-	service = app.New(newDesktop(wails), version(), config, data)
+	service = app.New(newDesktop(wails), version(), config, indexDir)
 	wails.RegisterService(application.NewService(service))
 
 	window = wails.Window.NewWithOptions(application.WebviewWindowOptions{
@@ -96,7 +102,7 @@ func main() {
 		MinHeight:        600,
 		URL:              "/",
 		EnableFileDrop:   true,
-		BackgroundColour: background(wails.Env.IsDarkMode()),
+		BackgroundColour: background(service.Dark(wails.Env.IsDarkMode())),
 	})
 	window.OnWindowEvent(events.Common.WindowFilesDropped, func(e *application.WindowEvent) {
 		paths := e.Context().DroppedFiles()
@@ -125,17 +131,26 @@ func background(dark bool) application.RGBA {
 	return application.NewRGB(0xEE, 0xF2, 0xF4)
 }
 
-// folders returns where settings and the search index are kept. OPENPST_HOME replaces both, for
-// testing and for running from a USB drive.
-func folders() (config, data string, err error) {
+// folders returns where settings, web view files and a new search index are kept. OPENPST_HOME
+// replaces them all, for testing and for running from a USB drive.
+func folders() (config, data, indexDir string, err error) {
 	if home := os.Getenv("OPENPST_HOME"); home != "" {
-		return home, home, nil
+		return home, home, home, nil
 	}
 	if config, err = os.UserConfigDir(); err != nil {
-		return "", "", err
+		return "", "", "", err
 	}
 	if data, err = os.UserCacheDir(); err != nil {
-		return "", "", err
+		return "", "", "", err
 	}
-	return filepath.Join(config, "OpenPST"), filepath.Join(data, "OpenPST"), nil
+	exe, err := os.Executable()
+	if err != nil {
+		return "", "", "", err
+	}
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return "", "", "", err
+	}
+	config, data = filepath.Join(config, "OpenPST"), filepath.Join(data, "OpenPST")
+	return config, data, app.DefaultIndexDir(filepath.Dir(exe), data, home), nil
 }

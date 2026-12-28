@@ -3,6 +3,7 @@ import { TriangleAlert, X } from 'lucide-vue-next'
 import { computed, ref } from 'vue'
 import AppMark from '@/components/app/AppMark.vue'
 import DropZone from '@/components/app/DropZone.vue'
+import IndexFolderDialog from '@/components/app/IndexFolderDialog.vue'
 import ThemeButton from '@/components/app/ThemeButton.vue'
 import { Button } from '@/components/ui/button'
 import { useApp } from '@/composables/useApp'
@@ -25,6 +26,7 @@ const {
 } = useApp()
 const browse = useBrowse()
 const busy = ref(false)
+const askFolder = ref(false)
 
 async function choose() {
   busy.value = true
@@ -43,6 +45,14 @@ async function moveIndex() {
   await attempt(() => api.ChangeIndexFolder())
   await refresh()
   busy.value = false
+}
+
+/** Asks where the index goes the first time, while there is nothing in it yet. */
+async function index() {
+  if (state.value?.running) view.value = 'indexing'
+  else if (!ready.value.length && !queued.value.some((f) => f.done > 0))
+    askFolder.value = true
+  else await startIndexing()
 }
 
 async function resetIndex() {
@@ -68,8 +78,8 @@ function indexed(file: MailFile): string {
 const place = computed(() => {
   const s = state.value
   if (!s) return ''
-  const where = s.indexDrive.name ? ` saved on ${drive(s.indexDrive)}` : ''
-  return `Search index${where}, ${size(s.indexFree)} free`
+  const where = s.indexDrive.name ? `${drive(s.indexDrive)}, ` : ''
+  return `(${where}${size(s.indexFree)} free)`
 })
 
 const words: Record<string, string> = {
@@ -120,7 +130,7 @@ const words: Record<string, string> = {
     </div>
     <div
       v-if="files.length"
-      class="mt-5 min-h-0 flex-1 overflow-auto rounded-lg border border-border bg-card"
+      class="mt-5 min-h-0 overflow-auto rounded-lg border border-border bg-card"
     >
       <table class="w-full table-fixed text-left">
         <thead class="sticky top-0 z-1 bg-muted text-sm text-muted-foreground">
@@ -230,13 +240,14 @@ const words: Record<string, string> = {
         </tbody>
       </table>
     </div>
-    <div v-else class="flex-1" />
+    <div class="flex-1" />
     <footer class="mt-5 flex shrink-0 items-center gap-4">
       <div class="min-w-0 flex-1 text-sm text-muted-foreground">
         <p class="flex items-center">
-          <span class="truncate" :title="state?.settings.indexDir">{{
-            place
-          }}</span>
+          <span class="truncate" :title="state?.settings.indexDir"
+            >Search index: {{ state?.settings.indexDir }}</span
+          >
+          <span class="ml-1.5 shrink-0">{{ place }}</span>
           <Button variant="ghost" size="sm" :disabled="busy" @click="moveIndex"
             >Change</Button
           >
@@ -255,7 +266,7 @@ const words: Record<string, string> = {
       <Button
         v-if="queued.length || !ready.length"
         :disabled="!queued.length || busy"
-        @click="state?.running ? (view = 'indexing') : startIndexing()"
+        @click="index"
         >{{
           state?.running
             ? 'Show progress'
@@ -265,5 +276,11 @@ const words: Record<string, string> = {
         }}</Button
       >
     </footer>
+    <IndexFolderDialog
+      v-model:open="askFolder"
+      :busy="busy"
+      @change="moveIndex"
+      @start="startIndexing"
+    />
   </main>
 </template>

@@ -115,6 +115,22 @@ SectionEnd
   !insertmacro MUI_DESCRIPTION_TEXT ${SectionFiles} "Lists OpenPST under Open with for single email files. Your default app stays the same."
 !insertmacro MUI_FUNCTION_DESCRIPTION_END
 
+; Comes before the app is deleted, because only the app knows where the user keeps the index.
+Section "un.Search index and settings" UnsectionData
+  !insertmacro CheckRunning
+  ClearErrors
+  ExecWait '"$INSTDIR\${EXE}" --delete-index' $0
+  ${If} ${Errors}
+  ${OrIf} $0 <> 0
+    MessageBox MB_OK|MB_ICONEXCLAMATION "The search index could not be deleted. It holds text from your emails, so delete openpst-index.db yourself. Its folder is named after indexDir in this file:$\r$\n$\r$\n$APPDATA\${NAME}\settings.json" /SD IDOK
+    SetErrorLevel 4
+  ${Else}
+    Delete "$APPDATA\${NAME}\settings.json"
+    RMDir "$APPDATA\${NAME}"
+  ${EndIf}
+  RMDir "$INSTDIR\index"
+SectionEnd
+
 Section "un.OpenPST" UnsectionApp
   SectionIn RO
   !insertmacro CheckRunning
@@ -128,6 +144,7 @@ Section "un.OpenPST" UnsectionApp
   Delete "$SMPROGRAMS\${NAME}.lnk"
   Delete "$DESKTOP\${NAME}.lnk"
   RMDir /r "$LOCALAPPDATA\${NAME}\webview"
+  RMDir "$LOCALAPPDATA\${NAME}"
   DeleteRegKey HKCU "${UNINSTALL}"
   DeleteRegKey HKCU "Software\Classes\${PROGID}"
   DeleteRegValue HKCU "Software\Classes\.msg\OpenWithProgids" "${PROGID}"
@@ -137,17 +154,7 @@ Section "un.OpenPST" UnsectionApp
   System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)'
 SectionEnd
 
-; Off unless the user ticks it, and never part of a silent uninstall.
-Section /o "un.Delete the search index and settings" UnsectionData
-  Delete "$LOCALAPPDATA\${NAME}\openpst-index.db"
-  Delete "$LOCALAPPDATA\${NAME}\openpst-index.db-wal"
-  Delete "$LOCALAPPDATA\${NAME}\openpst-index.db-shm"
-  RMDir "$LOCALAPPDATA\${NAME}"
-  Delete "$APPDATA\${NAME}\settings.json"
-  RMDir "$APPDATA\${NAME}"
-SectionEnd
-
 !insertmacro MUI_UNFUNCTION_DESCRIPTION_BEGIN
   !insertmacro MUI_DESCRIPTION_TEXT ${UnsectionApp} "Removes the app. Your PST, OST, MSG and EML files are never touched."
-  !insertmacro MUI_DESCRIPTION_TEXT ${UnsectionData} "The index holds text from your emails. An index you moved to another folder stays there."
+  !insertmacro MUI_DESCRIPTION_TEXT ${UnsectionData} "The index holds text from your emails. Clear this to keep it for the next time you install OpenPST."
 !insertmacro MUI_UNFUNCTION_DESCRIPTION_END
