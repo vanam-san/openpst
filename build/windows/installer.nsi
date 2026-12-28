@@ -1,5 +1,5 @@
 ; Installs OpenPST for the current user, without administrator rights.
-; makensis -DVERSION=1.1.1 installer.nsi
+; makensis -DVERSION=1.2.0 installer.nsi
 Unicode true
 !include "MUI2.nsh"
 !include "FileFunc.nsh"
